@@ -18,9 +18,9 @@
 
 <header class="navbar">
 
-    <a href="{{ url_for('home') }}" class="brand brand-text">
-        <span>Hello</span><span class="brand-3d">3D</span>
-    </a>
+    <a href="{{ url_for('home') }}" class="brand" aria-label="Hello 3D home">
+    <img src="{{ url_for('static', filename='images/hello3d-logo.png') }}" alt="Hello 3D">
+</a>
 
     <nav>
         <a href="{{ url_for('home') }}">{{ t.home }}</a>
@@ -130,21 +130,33 @@
 </section>
 
 
-<footer>
 
+<footer>
     <div class="footer-content">
 
-        <h3 class="footer-brand">Hello <span>3D</span></h3>
+        <a href="{{ url_for('home') }}" class="footer-brand" aria-label="Hello 3D home">
+            <img src="{{ url_for('static', filename='images/hello3d-logo.png') }}" alt="Hello 3D">
+        </a>
 
-        <p>{{ t.footer_text }}</p>
+        <p class="footer-tagline">{{ t.footer_text }}</p>
+
+        <div class="footer-links">
+            <a href="{{ url_for('home') }}">{{ t.home }}</a>
+            <a href="{{ url_for('shop') }}">{{ t.shop }}</a>
+            <a href="{{ url_for('home') }}#about">{{ t.about }}</a>
+            <a href="{{ url_for('home') }}#contact">{{ t.contact }}</a>
+        </div>
 
         <p class="copyright">
             &copy; 2026 Hello 3D. {{ t.copyright }}
         </p>
 
-    </div>
+        <span class="footer-sparkles" aria-hidden="true">✦ ★ ✦</span>
 
+    </div>
 </footer>
+
 
 </body>
 </html>
+
