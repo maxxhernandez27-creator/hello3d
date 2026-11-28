@@ -1,1 +1,886 @@
 
+
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ 'Build Your Clicker' if lang == 'en' else 'Diseña Tu Clicker' }} | Hello 3D</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .builder-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        .builder-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .builder-preview,
+        .builder-controls {
+            padding: 25px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        /* PREVIEW AREA */
+
+        .preview-area {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f4fb;
+            border-radius: 14px;
+            padding: 65px 25px 35px;
+            overflow: auto;
+        }
+
+        .preview-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .preview-title {
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+            margin: 0 0 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* CLICKER PREVIEW */
+
+        .clicker-preview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            max-width: 100%;
+            min-height: 70px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #FDC6EB;
+            position: relative;
+        }
+
+        .preview-key {
+            width: 55px;
+            height: 55px;
+            flex: 0 0 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            color: #222;
+            border-radius: 10px;
+            font-size: 23px;
+            font-weight: bold;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+            position: relative;
+            overflow: visible !important;
+        }
+
+        /* KEYCHAIN ATTACHED TO FIRST LETTER */
+
+        .keychain-attachment {
+            position: absolute;
+            width: 92px;
+            height: 76px;
+            top: -65px;
+            left: -24px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .keychain-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 49px;
+            height: 49px;
+            border: 7px solid #B8B8B8;
+            border-radius: 50%;
+            box-sizing: border-box;
+            background: transparent;
+            box-shadow:
+                inset 2px 2px 3px rgba(255,255,255,0.9),
+                2px 3px 5px rgba(0,0,0,0.18);
+        }
+
+        .keychain-ring::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 2px solid rgba(255,255,255,0.65);
+            border-radius: 50%;
+        }
+
+        .keychain-connector {
+            position: absolute;
+            width: 10px;
+            height: 27px;
+            top: 39px;
+            left: 35px;
+            background: linear-gradient(to right, #888, #eee, #888);
+            border-radius: 4px;
+            transform: rotate(35deg);
+            z-index: 2;
+        }
+
+        .keychain-attachment-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            top: 57px;
+            left: 48px;
+            background: #B8B8B8;
+            border: 2px solid #999;
+            border-radius: 50%;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+
+        /* CHARMS AROUND THE RING */
+
+        .keychain-charm {
+            position: absolute;
+            width: 27px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            background: #fff;
+            border: 1px solid #e6dce9;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            z-index: 4;
+        }
+
+        .charm-flower {
+            top: -7px;
+            left: 49px;
+        }
+
+        .charm-butterfly {
+            top: 30px;
+            left: 54px;
+        }
+
+        .charm-heart {
+            top: 45px;
+            left: 5px;
+        }
+
+        .control-group {
+            margin-bottom: 24px;
+        }
+
+        .control-group label,
+        .section-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .control-group input:not([type="checkbox"]):not([type="color"]),
+        .control-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .control-group input[type="color"] {
+            width: 100%;
+            height: 45px;
+            cursor: pointer;
+        }
+
+        .section-help {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .symbol-button {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            min-height: 55px;
+            font-size: 26px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .symbol-button:hover {
+            border-color: #d68abb;
+            background: #fce4f3;
+            transform: translateY(-2px);
+        }
+
+        .builder-section {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 25px;
+        }
+
+        .extras-option {
+            display: flex !important;
+            align-items: center;
+            margin: 12px 0;
+            font-weight: 400 !important;
+            cursor: pointer;
+        }
+
+        .extras-option input {
+            margin-right: 8px;
+        }
+
+        .extras-option input:disabled {
+            cursor: not-allowed;
+        }
+
+        .extras-option input:disabled + span {
+            opacity: 0.5;
+        }
+
+        .builder-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: auto;
+            display: block;
+            margin: 0 auto 18px;
+        }
+
+        @media(max-width: 750px) {
+            .builder-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .builder-container {
+                padding: 15px;
+            }
+
+            .preview-area {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="brand">
+        <img
+            src="{{ url_for('static', filename='images/hello3d-logo.png') }}"
+            alt="Hello 3D"
+        >
+    </a>
+
+    <nav>
+        <a href="{{ url_for('home') }}">{{ t.home }}</a>
+        <a href="{{ url_for('shop') }}">{{ t.shop }}</a>
+        <a href="{{ url_for('home') }}#about">{{ t.about }}</a>
+        <a href="{{ url_for('home') }}#contact">{{ t.contact }}</a>
+    </nav>
+
+    <div class="language-selector">
+        <a
+            href="{{ url_for('set_language', language='en', next=request.path) }}"
+            class="{{ 'active-language' if lang == 'en' else '' }}"
+        >🇺🇸 EN</a>
+
+        <span class="language-divider">|</span>
+
+        <a
+            href="{{ url_for('set_language', language='es', next=request.path) }}"
+            class="{{ 'active-language' if lang == 'es' else '' }}"
+        >🇪🇸 ES</a>
+    </div>
+
+</header>
+
+
+<main class="builder-container">
+
+    <div class="builder-heading">
+
+        <p class="subtitle">HELLO 3D CUSTOM DESIGN</p>
+
+        <h1>
+            {{ 'Build Your Clicker' if lang == 'en' else 'Diseña Tu Clicker' }}
+        </h1>
+
+        <p>
+            {{ 'Create your own personalized clicker.' if lang == 'en' else 'Crea tu propio clicker personalizado.' }}
+        </p>
+
+    </div>
+
+
+    <div class="builder-layout">
+
+        <!-- LIVE PREVIEW -->
+
+        <section class="builder-preview">
+
+            <h2>
+                {{ 'Live Preview' if lang == 'en' else 'Vista Previa' }}
+            </h2>
+
+            <div class="preview-area">
+
+                <div class="preview-stack">
+
+                    <div>
+                        <p class="preview-title">
+                            {{ 'Your Clicker' if lang == 'en' else 'Tu Clicker' }}
+                        </p>
+
+                        <div class="clicker-preview" id="clicker-preview"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="section-help">
+                {{ 'Your design updates as you customize it.' if lang == 'en' else 'Tu diseño cambia mientras lo personalizas.' }}
+            </p>
+
+        </section>
+
+
+        <!-- BUILDER CONTROLS -->
+
+        <section class="builder-controls">
+
+            <h2>
+                {{ 'Customize Your Clicker' if lang == 'en' else 'Personaliza Tu Clicker' }}
+            </h2>
+
+            <form method="POST" id="clicker-form">
+
+                <!-- NAME INPUT -->
+
+                <div class="control-group">
+
+                    <label for="letters">
+                        {{ 'Enter Your Name or Letters (maximum 6 keys)' if lang == 'en' else 'Escribe Tu Nombre o Letras (máximo 6 teclas)' }}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="letters"
+                        name="letters"
+                        value="HELLO"
+                        placeholder="Example: MAX"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <p class="section-help">
+                        {{ 'Type your name and add symbols using the buttons below.' if lang == 'en' else 'Escribe tu nombre y agrega símbolos usando los botones de abajo.' }}
+                    </p>
+
+                </div>
+
+
+                <!-- SYMBOL OPTIONS -->
+
+                <div class="control-group">
+
+                    <span class="section-label">
+                        {{ 'Choose Your Symbols' if lang == 'en' else 'Elige Tus Símbolos' }}
+                    </span>
+
+                    <p class="section-help">
+                        {{ 'Tap a symbol to add it to your name.' if lang == 'en' else 'Toca un símbolo para agregarlo a tu nombre.' }}
+                    </p>
+
+                    <div class="symbol-grid" id="symbol-grid">
+
+                        <button type="button" class="symbol-button" data-symbol="❤️">❤️</button>
+                        <button type="button" class="symbol-button" data-symbol="⭐">⭐</button>
+                        <button type="button" class="symbol-button" data-symbol="🌸">🌸</button>
+                        <button type="button" class="symbol-button" data-symbol="🌻">🌻</button>
+                        <button type="button" class="symbol-button" data-symbol="🦋">🦋</button>
+
+                        <button type="button" class="symbol-button" data-symbol="☁️">☁️</button>
+                        <button type="button" class="symbol-button" data-symbol="🌙">🌙</button>
+                        <button type="button" class="symbol-button" data-symbol="🐝">🐝</button>
+                        <button type="button" class="symbol-button" data-symbol="🍓">🍓</button>
+                        <button type="button" class="symbol-button" data-symbol="🍄">🍄</button>
+
+                        <button type="button" class="symbol-button" data-symbol="🐱">🐱</button>
+                        <button type="button" class="symbol-button" data-symbol="🐻">🐻</button>
+                        <button type="button" class="symbol-button" data-symbol="⚽">⚽</button>
+                        <button type="button" class="symbol-button" data-symbol="✨">✨</button>
+                        <button type="button" class="symbol-button" data-symbol="💎">💎</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COLORS -->
+
+                <div class="control-group">
+
+                    <label for="base_color">
+                        {{ 'Base Color' if lang == 'en' else 'Color de la Base' }}
+                    </label>
+
+                    <input
+                        type="color"
+                        name="base_color"
+                        id="base_color"
+                        value="#FDC6EB"
+                    >
+
+                </div>
+
+                <div class="control-group">
+
+                    <label for="key_color">
+                        {{ 'Key Color' if lang == 'en' else 'Color de las Teclas' }}
+                    </label>
+
+                    <input
+                        type="color"
+                        name="key_color"
+                        id="key_color"
+                        value="#FFFFFF"
+                    >
+
+                </div>
+
+
+                <!-- OPTIONAL KEYCHAIN ADD-ON -->
+
+                <div class="builder-section">
+
+                    <h3>
+                        {{ 'Optional Keychain Add-on' if lang == 'en' else 'Accesorio Opcional de Llavero' }}
+                    </h3>
+
+                    <p class="section-help">
+                        {{ 'Add an attachment to your clicker so you can use it as a keychain.' if lang == 'en' else 'Agrega un accesorio a tu clicker para poder usarlo como llavero.' }}
+                    </p>
+
+                    <label class="extras-option" for="keychain-option">
+
+                        <input
+                            type="checkbox"
+                            id="keychain-option"
+                            name="extras"
+                            value="Keychain"
+                        >
+
+                        <span>
+                            🔗 {{ 'Add Keychain Attachment' if lang == 'en' else 'Agregar Accesorio para Llavero' }}
+                        </span>
+
+                    </label>
+
+                    <div id="keychain-charms-options" style="margin-top:20px;">
+
+                        <h4>
+                            {{ 'Keychain Charms' if lang == 'en' else 'Adornos para el Llavero' }}
+                        </h4>
+
+                        <p class="section-help">
+                            {{ 'Choose the charms you want around the keychain ring. Enable the keychain add-on to select them.' if lang == 'en' else 'Elige los adornos que quieres alrededor del aro. Activa el accesorio de llavero para seleccionarlos.' }}
+                        </p>
+
+                        <label class="extras-option">
+                            <input
+                                type="checkbox"
+                                class="keychain-charm-option"
+                                name="keychain_charms"
+                                value="Flowers"
+                                disabled
+                            >
+                            <span>
+                                🌸 {{ 'Flower Charm' if lang == 'en' else 'Adorno de Flor' }}
+                            </span>
+                        </label>
+
+                        <label class="extras-option">
+                            <input
+                                type="checkbox"
+                                class="keychain-charm-option"
+                                name="keychain_charms"
+                                value="Butterflies"
+                                disabled
+                            >
+                            <span>
+                                🦋 {{ 'Butterfly Charm' if lang == 'en' else 'Adorno de Mariposa' }}
+                            </span>
+                        </label>
+
+                        <label class="extras-option">
+                            <input
+                                type="checkbox"
+                                class="keychain-charm-option"
+                                name="keychain_charms"
+                                value="Hearts"
+                                disabled
+                            >
+                            <span>
+                                ❤️ {{ 'Heart Charm' if lang == 'en' else 'Adorno de Corazón' }}
+                            </span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER INFORMATION -->
+
+                <div class="builder-section">
+
+                    <h3>
+                        {{ 'Your Information' if lang == 'en' else 'Tu Información' }}
+                    </h3>
+
+                    <div class="control-group">
+
+                        <label for="name">
+                            {{ 'Your Name' if lang == 'en' else 'Tu Nombre' }}
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            id="name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="email">
+                            {{ 'Your Email' if lang == 'en' else 'Tu Correo Electrónico' }}
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="message">
+                            {{ 'Additional Message' if lang == 'en' else 'Mensaje Adicional' }}
+                        </label>
+
+                        <textarea
+                            name="message"
+                            id="message"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="main-button builder-submit">
+                    {{ 'SUBMIT MY DESIGN' if lang == 'en' else 'ENVIAR MI DISEÑO' }}
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-content">
+
+        <img
+            src="{{ url_for('static', filename='images/hello3d-logo.png') }}"
+            alt="Hello 3D"
+            class="footer-logo"
+        >
+
+        <p>{{ t.footer_text }}</p>
+
+        <p class="copyright">
+            &copy; 2026 Hello 3D. {{ t.copyright }}
+        </p>
+
+    </div>
+</footer>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lettersInput = document.getElementById("letters");
+    const baseColor = document.getElementById("base_color");
+    const keyColor = document.getElementById("key_color");
+
+    const preview = document.getElementById("clicker-preview");
+    const symbolGrid = document.getElementById("symbol-grid");
+
+    const keychainOption = document.getElementById("keychain-option");
+    const charmOptions = document.querySelectorAll(".keychain-charm-option");
+
+
+    // Count emoji and symbols as one key.
+
+    function getCharacters(value) {
+
+        if (typeof Intl.Segmenter === "function") {
+
+            const segmenter = new Intl.Segmenter(undefined, {
+                granularity: "grapheme"
+            });
+
+            return Array.from(
+                segmenter.segment(value),
+                item => item.segment
+            );
+        }
+
+        return Array.from(value);
+    }
+
+
+    // Maximum of six keys.
+
+    function limitCharacters(value) {
+        return getCharacters(value).slice(0, 6).join("");
+    }
+
+
+    // Update the clicker preview.
+
+    function updateClickerPreview() {
+
+        preview.innerHTML = "";
+        preview.style.backgroundColor = baseColor.value;
+
+        const characters = getCharacters(lettersInput.value);
+
+        characters.forEach(function (character, index) {
+
+            const key = document.createElement("div");
+
+            key.className = "preview-key";
+            key.textContent = character;
+            key.style.backgroundColor = keyColor.value;
+
+            // Add the keychain attachment to the first letter only.
+
+            if (index === 0 && keychainOption.checked) {
+
+                const attachment = document.createElement("div");
+                attachment.className = "keychain-attachment";
+
+                const ring = document.createElement("div");
+                ring.className = "keychain-ring";
+
+                const connector = document.createElement("div");
+                connector.className = "keychain-connector";
+
+                const attachmentPoint = document.createElement("div");
+                attachmentPoint.className = "keychain-attachment-point";
+
+                attachment.appendChild(ring);
+                attachment.appendChild(connector);
+                attachment.appendChild(attachmentPoint);
+
+                // Add selected charms around the ring.
+
+                charmOptions.forEach(function (checkbox) {
+
+                    if (!checkbox.checked) return;
+
+                    const charm = document.createElement("div");
+                    charm.className = "keychain-charm";
+
+                    if (checkbox.value === "Flowers") {
+                        charm.classList.add("charm-flower");
+                        charm.textContent = "🌸";
+                    }
+
+                    if (checkbox.value === "Butterflies") {
+                        charm.classList.add("charm-butterfly");
+                        charm.textContent = "🦋";
+                    }
+
+                    if (checkbox.value === "Hearts") {
+                        charm.classList.add("charm-heart");
+                        charm.textContent = "❤️";
+                    }
+
+                    attachment.appendChild(charm);
+
+                });
+
+                key.appendChild(attachment);
+            }
+
+            preview.appendChild(key);
+
+        });
+
+    }
+
+
+    // Update keychain options and preview.
+
+    function updateKeychainPreview() {
+
+        const keychainSelected = keychainOption.checked;
+
+        // Enable or disable charm selections.
+        // Keep the choices visible at all times.
+
+        charmOptions.forEach(function (checkbox) {
+
+            checkbox.disabled = !keychainSelected;
+
+            // Clear charms if the add-on is switched off.
+
+            if (!keychainSelected) {
+                checkbox.checked = false;
+            }
+
+        });
+
+        updateClickerPreview();
+
+    }
+
+
+    // Typing updates the clicker preview.
+
+    lettersInput.addEventListener("input", function () {
+
+        const limitedValue = limitCharacters(lettersInput.value);
+
+        if (lettersInput.value !== limitedValue) {
+            lettersInput.value = limitedValue;
+        }
+
+        updateClickerPreview();
+
+    });
+
+
+    // Clicking a symbol adds it to the end of the name.
+
+    symbolGrid.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".symbol-button");
+
+        if (!button) return;
+
+        const symbol = button.dataset.symbol;
+
+        const currentCharacters = getCharacters(lettersInput.value);
+
+        if (currentCharacters.length >= 6) {
+
+            alert(
+                "{{ 'Your clicker can have a maximum of 6 keys.' if lang == 'en' else 'Tu clicker puede tener un máximo de 6 teclas.' }}"
+            );
+
+            return;
+        }
+
+        lettersInput.value += symbol;
+
+        lettersInput.focus();
+
+        updateClickerPreview();
+
+    });
+
+
+    // Color changes update the clicker preview.
+
+    baseColor.addEventListener("input", updateClickerPreview);
+    keyColor.addEventListener("input", updateClickerPreview);
+
+
+    // Keychain add-on selection.
+
+    keychainOption.addEventListener("change", updateKeychainPreview);
+
+
+    // Charm selection.
+
+    charmOptions.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", updateClickerPreview);
+
+    });
+
+
+    // Initial preview.
+
+    updateKeychainPreview();
+
+});
+
+</script>
+
+</body>
+</html>
