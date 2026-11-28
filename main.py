@@ -12,6 +12,16 @@ WHATSAPP_NUMBER = "584242401489"
 
 
 # =====================================
+# DEFAULT LANGUAGE
+# =====================================
+
+@app.before_request
+def set_default_language():
+    if "language" not in session:
+        session["language"] = "es"
+
+
+# =====================================
 # GOOGLE SEARCH CONSOLE VERIFICATION
 # =====================================
 
@@ -49,6 +59,18 @@ PRODUCTS = {
         "description": "A fun articulated octopus with flexible moving legs, 3D printed with care.",
         "description_es": "Un divertido pulpo articulado con patas flexibles y móviles, impreso en 3D con cuidado.",
         "model": "models/articulated-octopus.glb"
+    },
+
+    "clicker": {
+        "id": "clicker",
+        "name": "Build Your Clicker",
+        "name_es": "Diseña Tu Clicker",
+        "price": 0,
+        "image": "images/build-your-clicker.png",
+        "description": "Create your own personalized 3D printed clicker. Choose your colors, letters, shapes, and decorations.",
+        "description_es": "Crea tu propio clicker personalizado impreso en 3D. Elige tus colores, letras, formas y decoraciones.",
+        "model": None,
+        "custom_builder": True
     }
 }
 
@@ -101,7 +123,8 @@ TRANSLATIONS = {
         "contact_success": "Thank you! Your idea or question has been received.",
         "product_message": "I am interested in the",
         "more_information": "Please provide more information.",
-        "language_label": "Language"
+        "language_label": "Language",
+        "clicker_complete_fields": "Please complete your name, email, and letters."
     },
 
     "es": {
@@ -147,7 +170,8 @@ TRANSLATIONS = {
         "contact_success": "¡Gracias! Hemos recibido tu idea o pregunta.",
         "product_message": "Estoy interesado/a en",
         "more_information": "Por favor, proporciona más información.",
-        "language_label": "Idioma"
+        "language_label": "Idioma",
+        "clicker_complete_fields": "Por favor, completa tu nombre, correo electrónico y letras."
     }
 }
 
@@ -158,10 +182,10 @@ TRANSLATIONS = {
 
 @app.context_processor
 def inject_language():
-    language = session.get("language", "en")
+    language = session.get("language", "es")
 
     if language not in TRANSLATIONS:
-        language = "en"
+        language = "es"
 
     return {
         "lang": language,
@@ -189,7 +213,7 @@ def set_language(language):
 def get_product(product):
     product = product.copy()
 
-    if session.get("language", "en") == "es":
+    if session.get("language", "es") == "es":
         product["name"] = product.get("name_es", product["name"])
         product["description"] = product.get(
             "description_es", product["description"]
@@ -204,7 +228,7 @@ def get_product(product):
 
 @app.route("/")
 def home():
-    featured_ids = ["grinch", "octopus"]
+    featured_ids = ["grinch", "octopus", "clicker"]
 
     products = [
         get_product(PRODUCTS[item_id])
@@ -235,6 +259,59 @@ def shop():
 
 
 # =====================================
+# CLICKER BUILDER PAGE
+# =====================================
+
+@app.route("/build-clicker", methods=["GET", "POST"])
+def build_clicker():
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        letters = request.form.get("letters", "").strip()
+        shape = request.form.get("shape", "")
+        base_color = request.form.get("base_color", "")
+        key_color = request.form.get("key_color", "")
+        extras = request.form.getlist("extras")
+        keychain_charms = request.form.getlist("keychain_charms")
+        message = request.form.get("message", "").strip()
+
+        if not name or not email or not letters:
+            translations = TRANSLATIONS.get(
+                session.get("language", "es"),
+                TRANSLATIONS["es"]
+            )
+            flash(translations["clicker_complete_fields"])
+            return redirect(url_for("build_clicker"))
+
+        whatsapp_message = (
+            "NEW CUSTOM CLICKER REQUEST\n\n"
+            f"Customer: {name}\n"
+            f"Email: {email}\n"
+            f"Letters: {letters}\n"
+            f"Shape: {shape}\n"
+            f"Base color: {base_color}\n"
+            f"Key color: {key_color}\n"
+            f"Extras: {', '.join(extras) if extras else 'None'}\n"
+            f"Keychain charms: {', '.join(keychain_charms) if keychain_charms else 'None'}\n"
+            f"Additional message: {message or 'None'}"
+        )
+
+        print(whatsapp_message)
+
+        whatsapp_url = (
+            "https://wa.me/"
+            + WHATSAPP_NUMBER
+            + "?text="
+            + quote(whatsapp_message)
+        )
+
+        return redirect(whatsapp_url)
+
+    return render_template("build_clicker.html")
+
+
+# =====================================
 # PRODUCT DETAIL PAGE
 # =====================================
 
@@ -245,6 +322,9 @@ def product(product_id):
     if not selected_product:
         return redirect(url_for("shop"))
 
+    if selected_product.get("custom_builder"):
+        return redirect(url_for("build_clicker"))
+
     return render_template(
         "product.html",
         product=get_product(selected_product)
@@ -252,7 +332,7 @@ def product(product_id):
 
 
 # =====================================
-# GENERAL CONTACT FORM
+# GENERAL CONTACT FORM + WHATSAPP
 # =====================================
 
 @app.route("/contact", methods=["POST"])
@@ -262,22 +342,32 @@ def contact():
     message = request.form.get("message", "").strip()
 
     translations = TRANSLATIONS.get(
-        session.get("language", "en"),
-        TRANSLATIONS["en"]
+        session.get("language", "es"),
+        TRANSLATIONS["es"]
     )
 
     if not name or not email or not message:
         flash(translations["complete_fields"])
         return redirect(url_for("home") + "#contact")
 
-    print("NEW HELLO 3D CONTACT")
-    print("Customer:", name)
-    print("Email:", email)
-    print("Message:", message)
+    whatsapp_message = (
+        "NEW HELLO 3D CONTACT MESSAGE\n\n"
+        f"Customer Name: {name}\n"
+        f"Email: {email}\n\n"
+        f"Message:\n{message}"
+    )
 
-    flash(translations["contact_success"])
+    print("NEW HELLO 3D CONTACT MESSAGE")
+    print(whatsapp_message)
 
-    return redirect(url_for("home") + "#contact")
+    whatsapp_url = (
+        "https://wa.me/"
+        + WHATSAPP_NUMBER
+        + "?text="
+        + quote(whatsapp_message)
+    )
+
+    return redirect(whatsapp_url)
 
 
 # =====================================
@@ -295,8 +385,8 @@ def product_request(product_id):
         return redirect(url_for("shop"))
 
     translations = TRANSLATIONS.get(
-        session.get("language", "en"),
-        TRANSLATIONS["en"]
+        session.get("language", "es"),
+        TRANSLATIONS["es"]
     )
 
     if request.method == "POST":
@@ -310,6 +400,8 @@ def product_request(product_id):
                 url_for("product_request", product_id=product_id)
             )
 
+        translated_product = get_product(selected_product)
+
         product_price = (
             f"${selected_product['price']:.2f} USD"
             if selected_product["price"] > 0
@@ -320,26 +412,24 @@ def product_request(product_id):
             "NEW HELLO 3D ORDER REQUEST\n\n"
             f"Customer: {name}\n"
             f"Email: {email}\n"
-            f"Product: {selected_product['name']}\n"
+            f"Product: {translated_product['name']}\n"
             f"Price: {product_price}\n\n"
             f"Customer Message:\n{message}"
-        )
-
-        whatsapp_url = (
-            "https://wa.me/"
-            + WHATSAPP_NUMBER
-            + "?text="
-            + quote(whatsapp_message)
         )
 
         print("NEW HELLO 3D PRODUCT REQUEST")
         print("Customer:", name)
         print("Email:", email)
-        print("Product:", selected_product["name"])
+        print("Product:", translated_product["name"])
         print("Price:", product_price)
         print("Message:", message)
 
-        return redirect(whatsapp_url)
+        return redirect(
+            "https://wa.me/"
+            + WHATSAPP_NUMBER
+            + "?text="
+            + quote(whatsapp_message)
+        )
 
     return render_template(
         "product_request.html",
