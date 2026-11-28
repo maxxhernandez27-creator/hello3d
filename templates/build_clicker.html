@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
@@ -36,8 +35,6 @@
             box-shadow: 0 5px 25px rgba(0,0,0,0.07);
         }
 
-        /* PREVIEW AREA */
-
         .preview-area {
             min-height: 350px;
             display: flex;
@@ -68,8 +65,6 @@
             text-transform: uppercase;
         }
 
-        /* CLICKER PREVIEW */
-
         .clicker-preview {
             display: flex;
             flex-wrap: wrap;
@@ -92,7 +87,7 @@
             align-items: center;
             justify-content: center;
             background: #FFFFFF;
-            color: #222;
+            color: #222222;
             border-radius: 10px;
             font-size: 23px;
             font-weight: bold;
@@ -100,8 +95,6 @@
             position: relative;
             overflow: visible !important;
         }
-
-        /* KEYCHAIN ATTACHED TO FIRST LETTER */
 
         .keychain-attachment {
             position: absolute;
@@ -160,8 +153,6 @@
             box-sizing: border-box;
             z-index: 3;
         }
-
-        /* CHARMS AROUND THE RING */
 
         .keychain-charm {
             position: absolute;
@@ -360,8 +351,6 @@
 
     <div class="builder-layout">
 
-        <!-- LIVE PREVIEW -->
-
         <section class="builder-preview">
 
             <h2>
@@ -391,8 +380,6 @@
         </section>
 
 
-        <!-- BUILDER CONTROLS -->
-
         <section class="builder-controls">
 
             <h2>
@@ -400,8 +387,6 @@
             </h2>
 
             <form method="POST" id="clicker-form">
-
-                <!-- NAME INPUT -->
 
                 <div class="control-group">
 
@@ -425,8 +410,6 @@
 
                 </div>
 
-
-                <!-- SYMBOL OPTIONS -->
 
                 <div class="control-group">
 
@@ -495,8 +478,23 @@
 
                 </div>
 
+                <!-- NEW LETTER COLOR PICKER -->
 
-                <!-- OPTIONAL KEYCHAIN ADD-ON -->
+                <div class="control-group">
+
+                    <label for="letter_color">
+                        {{ 'Letter Color' if lang == 'en' else 'Color de las Letras' }}
+                    </label>
+
+                    <input
+                        type="color"
+                        name="letter_color"
+                        id="letter_color"
+                        value="#222222"
+                    >
+
+                </div>
+
 
                 <div class="builder-section">
 
@@ -577,8 +575,6 @@
                 </div>
 
 
-                <!-- CUSTOMER INFORMATION -->
-
                 <div class="builder-section">
 
                     <h3>
@@ -645,8 +641,6 @@
 </main>
 
 
-<!-- FOOTER -->
-
 <footer>
     <div class="footer-content">
 
@@ -673,6 +667,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const lettersInput = document.getElementById("letters");
     const baseColor = document.getElementById("base_color");
     const keyColor = document.getElementById("key_color");
+    const letterColor = document.getElementById("letter_color");
 
     const preview = document.getElementById("clicker-preview");
     const symbolGrid = document.getElementById("symbol-grid");
@@ -680,8 +675,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const keychainOption = document.getElementById("keychain-option");
     const charmOptions = document.querySelectorAll(".keychain-charm-option");
 
-
-    // Count emoji and symbols as one key.
 
     function getCharacters(value) {
 
@@ -701,14 +694,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Maximum of six keys.
-
     function limitCharacters(value) {
         return getCharacters(value).slice(0, 6).join("");
     }
 
-
-    // Update the clicker preview.
 
     function updateClickerPreview() {
 
@@ -724,8 +713,7 @@ document.addEventListener("DOMContentLoaded", function () {
             key.className = "preview-key";
             key.textContent = character;
             key.style.backgroundColor = keyColor.value;
-
-            // Add the keychain attachment to the first letter only.
+            key.style.color = letterColor.value;
 
             if (index === 0 && keychainOption.checked) {
 
@@ -744,8 +732,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 attachment.appendChild(ring);
                 attachment.appendChild(connector);
                 attachment.appendChild(attachmentPoint);
-
-                // Add selected charms around the ring.
 
                 charmOptions.forEach(function (checkbox) {
 
@@ -783,20 +769,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Update keychain options and preview.
-
     function updateKeychainPreview() {
 
         const keychainSelected = keychainOption.checked;
 
-        // Enable or disable charm selections.
-        // Keep the choices visible at all times.
-
         charmOptions.forEach(function (checkbox) {
 
             checkbox.disabled = !keychainSelected;
-
-            // Clear charms if the add-on is switched off.
 
             if (!keychainSelected) {
                 checkbox.checked = false;
@@ -808,8 +787,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    // Typing updates the clicker preview.
 
     lettersInput.addEventListener("input", function () {
 
@@ -823,8 +800,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    // Clicking a symbol adds it to the end of the name.
 
     symbolGrid.addEventListener("click", function (event) {
 
@@ -854,18 +829,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // Color changes update the clicker preview.
+    // All three color pickers update the live preview.
 
     baseColor.addEventListener("input", updateClickerPreview);
     keyColor.addEventListener("input", updateClickerPreview);
+    letterColor.addEventListener("input", updateClickerPreview);
 
-
-    // Keychain add-on selection.
 
     keychainOption.addEventListener("change", updateKeychainPreview);
 
-
-    // Charm selection.
 
     charmOptions.forEach(function (checkbox) {
 
@@ -873,8 +845,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    // Initial preview.
 
     updateKeychainPreview();
 
