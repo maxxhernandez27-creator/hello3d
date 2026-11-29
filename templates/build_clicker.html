@@ -563,22 +563,86 @@
         .attachment-choice, .extras-option { border-color: #e9e2ec; }
         .builder-submit { min-height: 54px; border-radius: 12px; font-size: 14px; }
 
+        /* Keep 3D preview pinned in view on mobile while scrolling controls */
         @media (max-width: 980px) {
-            .builder-layout { grid-template-columns: 1fr; }
-            .builder-preview { position: static; }
-            #clicker-3d-viewer { height: 390px; }
-            .preview-area { min-height: 440px; }
+            .builder-layout {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .builder-heading {
+                margin-bottom: 16px;
+            }
+            .builder-preview {
+                position: sticky;
+                top: 8px;
+                z-index: 20;
+                padding: 12px 14px;
+                border-radius: 16px;
+                box-shadow: 0 10px 26px rgba(42, 26, 48, .14);
+            }
+            .builder-preview h2 {
+                display: none;
+            }
+            .preview-title {
+                margin: 0 0 6px;
+                font-size: 10px;
+            }
+            .preview-area {
+                min-height: 0;
+                padding: 8px;
+                border-radius: 13px;
+            }
+            #clicker-3d-viewer {
+                height: 235px;
+            }
+            .viewer-controls {
+                margin-top: 8px;
+                gap: 8px;
+            }
+            .viewer-controls button {
+                height: 32px;
+                min-width: 38px;
+                font-size: 14px;
+            }
+            .viewer-help,
+            .builder-preview > .section-help {
+                display: none;
+            }
         }
         @media (max-width: 560px) {
-            .builder-container { padding: 12px; }
-            .builder-preview, .builder-controls { padding: 14px; }
-            #clicker-3d-viewer { height: 320px; }
-            .preview-area { min-height: 360px; }
-            #clicker-form > .control-group, #clicker-form > .builder-section { padding: 14px; }
-            .key-color-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .key-color-slot { min-height: 68px; }
-            .selected-key-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
-            .inline-apply-btn { width: 100%; }
+            .builder-container {
+                margin: 12px auto 36px;
+                padding: 10px;
+            }
+            .builder-preview {
+                top: 6px;
+                padding: 10px;
+            }
+            #clicker-3d-viewer {
+                height: 210px;
+            }
+            .builder-controls {
+                padding: 14px;
+                border-radius: 15px;
+            }
+            #clicker-form > .control-group,
+            #clicker-form > .builder-section {
+                padding: 14px;
+            }
+            .key-color-slots {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .key-color-slot {
+                min-height: 68px;
+            }
+            .selected-key-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 3px;
+            }
+            .inline-apply-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -1874,6 +1938,17 @@ document.addEventListener("DOMContentLoaded", function () {
         controls.update();
     }
 
+    function resizeViewer() {
+        if (!renderer || !camera || !viewer) return;
+        const width = viewer.clientWidth;
+        const height = viewer.clientHeight;
+        if (!width || !height) return;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+        fitClickerInView();
+    }
+
     function initialize3D() {
         if (!window.THREE || !THREE.OrbitControls || !THREE.STLLoader) {
             viewer.innerHTML =
@@ -1986,15 +2061,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         animate();
 
-        window.addEventListener("resize", function () {
-            if (!renderer || !camera) return;
-            const width = viewer.clientWidth;
-            const height = viewer.clientHeight;
-            camera.aspect = width / height;
-            camera.updateProjectionMatrix();
-            renderer.setSize(width, height);
-            fitClickerInView();
-        });
+        window.addEventListener("resize", resizeViewer);
+
+        if (typeof ResizeObserver === "function") {
+            const viewerResizeObserver = new ResizeObserver(resizeViewer);
+            viewerResizeObserver.observe(viewer);
+        }
 
         threeReady = true;
         updateClickerPreview();
