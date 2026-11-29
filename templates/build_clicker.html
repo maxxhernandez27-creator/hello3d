@@ -11,266 +11,342 @@
 
     <style>
         .builder-container {
-            max-width: 1100px;
-            margin: 60px auto;
+            max-width: 1400px;
+            margin: 35px auto 60px;
             padding: 25px;
         }
 
         .builder-heading {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
+        }
+
+        .builder-heading .subtitle {
+            color: #b66c9e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .builder-heading h1 {
+            font-size: clamp(30px, 4vw, 42px);
+            margin: 10px 0;
+            color: #29232b;
+        }
+
+        .builder-heading > p:last-child {
+            color: #777;
         }
 
         .builder-layout {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 35px;
+            grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+            gap: 25px;
+            align-items: start;
         }
 
         .builder-preview,
         .builder-controls {
-            padding: 25px;
+            padding: 28px;
             background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            border: 1px solid #eee8ef;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(40, 25, 45, 0.06);
+            min-width: 0;
+        }
+
+        .builder-preview {
+            position: sticky;
+            top: 20px;
+        }
+
+        .builder-preview h2,
+        .builder-controls h2 {
+            font-size: 21px;
+            color: #302832;
+            margin: 0 0 22px;
         }
 
         .preview-area {
-            min-height: 350px;
+            min-height: 480px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f8f4fb;
-            border-radius: 14px;
-            padding: 65px 25px 35px;
-            overflow: auto;
+            background: linear-gradient(145deg, #fbf8fc, #f3edf6);
+            border: 1px solid #eee5f0;
+            border-radius: 17px;
+            padding: 18px;
+            overflow: hidden;
         }
 
         .preview-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
             width: 100%;
         }
 
         .preview-title {
-            font-size: 13px;
-            color: #777;
+            font-size: 12px;
+            color: #8b7d8d;
             text-align: center;
             margin: 0 0 12px;
-            font-weight: 600;
-            letter-spacing: 1px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
         }
 
-        .clicker-preview {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            max-width: 100%;
-            min-height: 70px;
-            padding: 20px;
-            border-radius: 15px;
-            background: #FDC6EB;
+        #clicker-3d-viewer {
+            width: 100%;
+            height: 430px;
             position: relative;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #f8f4fb;
         }
 
-        .preview-key {
-            width: 55px;
-            height: 55px;
-            flex: 0 0 55px;
+        #clicker-3d-viewer canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        .viewer-controls {
             display: flex;
-            align-items: center;
             justify-content: center;
-            background: #FFFFFF;
-            color: #222222;
-            border-radius: 10px;
-            font-size: 23px;
-            font-weight: bold;
-            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
-            position: relative;
-            overflow: visible !important;
-        }
-
-        .keychain-attachment {
-            position: absolute;
-            width: 92px;
-            height: 76px;
-            top: -65px;
-            left: -24px;
-            z-index: 20;
-            pointer-events: none;
-        }
-
-        .keychain-ring {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 49px;
-            height: 49px;
-            border: 7px solid #B8B8B8;
-            border-radius: 50%;
-            box-sizing: border-box;
-            background: transparent;
-            box-shadow:
-                inset 2px 2px 3px rgba(255,255,255,0.9),
-                2px 3px 5px rgba(0,0,0,0.18);
-        }
-
-        .keychain-ring::before {
-            content: "";
-            position: absolute;
-            inset: 3px;
-            border: 2px solid rgba(255,255,255,0.65);
-            border-radius: 50%;
-        }
-
-        .keychain-connector {
-            position: absolute;
-            width: 10px;
-            height: 27px;
-            top: 39px;
-            left: 35px;
-            background: linear-gradient(to right, #888, #eee, #888);
-            border-radius: 4px;
-            transform: rotate(35deg);
-            z-index: 2;
-        }
-
-        .keychain-attachment-point {
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            top: 57px;
-            left: 48px;
-            background: #B8B8B8;
-            border: 2px solid #999;
-            border-radius: 50%;
-            box-sizing: border-box;
-            z-index: 3;
-        }
-
-        .keychain-charm {
-            position: absolute;
-            width: 27px;
-            height: 27px;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 19px;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .viewer-controls button {
+            min-width: 42px;
+            height: 38px;
+            padding: 0 14px;
+            border: 1px solid #e4dce6;
+            border-radius: 9px;
             background: #fff;
-            border: 1px solid #e6dce9;
-            border-radius: 50%;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-            z-index: 4;
+            color: #403642;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .charm-flower {
-            top: -7px;
-            left: 49px;
+        .viewer-controls button:hover {
+            border-color: #cf8fba;
+            background: #fcf2f9;
         }
 
-        .charm-butterfly {
-            top: 30px;
-            left: 54px;
+        #reset-view {
+            font-size: 12px;
         }
 
-        .charm-heart {
-            top: 45px;
-            left: 5px;
+        .viewer-help {
+            text-align: center;
+            color: #8b7d8d;
+            font-size: 12px;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .viewer-error {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
         }
 
         .control-group {
-            margin-bottom: 24px;
+            margin-bottom: 25px;
         }
 
         .control-group label,
         .section-label {
             display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
+            font-weight: 650;
+            margin-bottom: 9px;
+            color: #302832;
+            font-size: 14px;
         }
 
-        .control-group input:not([type="checkbox"]):not([type="color"]),
+        .control-group input:not([type="checkbox"]):not([type="color"]):not([type="radio"]),
         .control-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 9px;
+            padding: 13px 14px;
+            border: 1px solid #e4dce6;
+            border-radius: 11px;
             box-sizing: border-box;
-            font-size: 16px;
+            font-size: 15px;
+            background: #fff;
+            color: #302832;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .control-group input:focus,
+        .control-group textarea:focus {
+            outline: none;
+            border-color: #cf8fba;
+            box-shadow: 0 0 0 3px rgba(207, 143, 186, 0.13);
         }
 
         .control-group input[type="color"] {
             width: 100%;
-            height: 45px;
+            height: 48px;
+            padding: 5px;
+            border: 1px solid #e4dce6;
+            border-radius: 11px;
             cursor: pointer;
+            background: white;
         }
 
         .section-help {
-            color: #777;
-            font-size: 13px;
+            color: #8a818b;
+            font-size: 12px;
+            line-height: 1.6;
             margin-top: 5px;
-            margin-bottom: 12px;
+            margin-bottom: 13px;
         }
 
         .symbol-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 9px;
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         .symbol-button {
             background: #fff;
-            border: 1px solid #e5e5e5;
-            border-radius: 10px;
-            min-height: 55px;
-            font-size: 26px;
+            border: 1px solid #e9e2eb;
+            border-radius: 12px;
+            min-height: 58px;
+            font-size: 25px;
             cursor: pointer;
             transition: 0.2s;
         }
 
         .symbol-button:hover {
-            border-color: #d68abb;
-            background: #fce4f3;
+            border-color: #cf8fba;
+            background: #fcf2f9;
             transform: translateY(-2px);
         }
 
         .builder-section {
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-            margin-top: 25px;
+            border-top: 1px solid #eee8ef;
+            padding-top: 24px;
+            margin-top: 28px;
+        }
+
+        .builder-section h3 {
+            color: #302832;
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .builder-section h4 {
+            color: #302832;
+            font-size: 15px;
+            margin: 0 0 8px;
         }
 
         .extras-option {
             display: flex !important;
             align-items: center;
-            margin: 12px 0;
-            font-weight: 400 !important;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 12px;
+            font-weight: 500 !important;
             cursor: pointer;
+            border: 1px solid #eee8ef;
+            border-radius: 12px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .extras-option:hover {
+            border-color: #cf8fba;
+            background: #fdf8fc;
         }
 
         .extras-option input {
-            margin-right: 8px;
+            margin: 0 3px 0 0;
+            accent-color: #bd79a7;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
 
         .extras-option input:disabled {
             cursor: not-allowed;
         }
 
-        .extras-option input:disabled + span {
-            opacity: 0.5;
+        .extras-option:has(input:disabled) {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .attachment-choice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #e9e2eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .attachment-choice:hover {
+            border-color: #cf8fba;
+            background: #fdf8fc;
+        }
+
+        .attachment-choice input {
+            accent-color: #bd79a7;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .attachment-choice:has(input:checked) {
+            border-color: #c47eaa;
+            background: #fcf3f9;
+            box-shadow: 0 0 0 2px rgba(196, 126, 170, 0.08);
+        }
+
+        .attachment-choice span {
+            font-weight: 600;
+            color: #403642;
+            font-size: 14px;
+        }
+
+        .sunflower-option img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            border-radius: 9px;
+            margin-right: 3px;
         }
 
         .builder-submit {
             width: 100%;
+            min-height: 52px;
+            margin-top: 10px;
             border: none;
+            border-radius: 12px;
             cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .builder-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(190, 115, 165, 0.2);
         }
 
         .footer-logo {
@@ -280,18 +356,52 @@
             margin: 0 auto 18px;
         }
 
-        @media(max-width: 750px) {
+        @media (max-width: 900px) {
             .builder-layout {
                 grid-template-columns: 1fr;
             }
 
-            .builder-container {
-                padding: 15px;
+            .builder-preview {
+                position: static;
             }
 
             .preview-area {
-                padding-left: 30px;
-                padding-right: 30px;
+                min-height: 390px;
+            }
+
+            #clicker-3d-viewer {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .builder-container {
+                margin: 20px auto 40px;
+                padding: 12px;
+            }
+
+            .builder-preview,
+            .builder-controls {
+                padding: 18px;
+                border-radius: 15px;
+            }
+
+            .preview-area {
+                min-height: 330px;
+                padding: 10px;
+            }
+
+            #clicker-3d-viewer {
+                height: 300px;
+            }
+
+            .symbol-grid {
+                gap: 7px;
+            }
+
+            .symbol-button {
+                min-height: 50px;
+                font-size: 23px;
             }
         }
     </style>
@@ -354,27 +464,41 @@
         <section class="builder-preview">
 
             <h2>
-                {{ 'Live Preview' if lang == 'en' else 'Vista Previa' }}
+                {{ 'Live 3D Preview' if lang == 'en' else 'Vista Previa 3D' }}
             </h2>
 
             <div class="preview-area">
 
                 <div class="preview-stack">
 
-                    <div>
-                        <p class="preview-title">
-                            {{ 'Your Clicker' if lang == 'en' else 'Tu Clicker' }}
-                        </p>
+                    <p class="preview-title">
+                        {{ 'Your Clicker' if lang == 'en' else 'Tu Clicker' }}
+                    </p>
 
-                        <div class="clicker-preview" id="clicker-preview"></div>
+                    <div id="clicker-3d-viewer">
+                        <div class="viewer-error">
+                            {{ 'Loading 3D preview...' if lang == 'en' else 'Cargando vista previa 3D...' }}
+                        </div>
                     </div>
+
+                    <div class="viewer-controls">
+                        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+                        <button type="button" id="reset-view">
+                            {{ 'Reset View' if lang == 'en' else 'Restablecer Vista' }}
+                        </button>
+                        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+                    </div>
+
+                    <p class="viewer-help">
+                        {{ 'Drag in any direction to rotate • Use + and − to zoom • Reset to recenter' if lang == 'en' else 'Arrastra en cualquier dirección para girar • Usa + y − para acercar • Restablecer para centrar' }}
+                    </p>
 
                 </div>
 
             </div>
 
             <p class="section-help">
-                {{ 'Your design updates as you customize it.' if lang == 'en' else 'Tu diseño cambia mientras lo personalizas.' }}
+                {{ 'Your 3D design updates as you customize it.' if lang == 'en' else 'Tu diseño 3D cambia mientras lo personalizas.' }}
             </p>
 
         </section>
@@ -446,6 +570,46 @@
                 </div>
 
 
+                <!-- BASE STYLE -->
+
+                <div class="control-group">
+
+                    <span class="section-label">
+                        {{ 'Base Style' if lang == 'en' else 'Estilo de la Base' }}
+                    </span>
+
+                    <p class="section-help">
+                        {{ 'Choose the finish for your clicker base.' if lang == 'en' else 'Elige el acabado para la base de tu clicker.' }}
+                    </p>
+
+                    <label class="attachment-choice" for="base-smooth">
+                        <input
+                            type="radio"
+                            id="base-smooth"
+                            name="base_style"
+                            value="Smooth"
+                            checked
+                        >
+                        <span>
+                            {{ 'Smooth Base' if lang == 'en' else 'Base Lisa' }}
+                        </span>
+                    </label>
+
+                    <label class="attachment-choice" for="base-ribbed">
+                        <input
+                            type="radio"
+                            id="base-ribbed"
+                            name="base_style"
+                            value="Ribbed"
+                        >
+                        <span>
+                            {{ 'Ribbed Base' if lang == 'en' else 'Base Acanalada' }}
+                        </span>
+                    </label>
+
+                </div>
+
+
                 <!-- COLORS -->
 
                 <div class="control-group">
@@ -463,6 +627,7 @@
 
                 </div>
 
+
                 <div class="control-group">
 
                     <label for="key_color">
@@ -473,12 +638,11 @@
                         type="color"
                         name="key_color"
                         id="key_color"
-                        value="#FFFFFF"
+                        value="#FF0000"
                     >
 
                 </div>
 
-                <!-- NEW LETTER COLOR PICKER -->
 
                 <div class="control-group">
 
@@ -496,53 +660,89 @@
                 </div>
 
 
+                <!-- ATTACHMENT OPTIONS -->
+
                 <div class="builder-section">
 
                     <h3>
-                        {{ 'Optional Keychain Add-on' if lang == 'en' else 'Accesorio Opcional de Llavero' }}
+                        {{ 'Choose Your Attachment' if lang == 'en' else 'Elige Tu Accesorio' }}
                     </h3>
 
                     <p class="section-help">
-                        {{ 'Add an attachment to your clicker so you can use it as a keychain.' if lang == 'en' else 'Agrega un accesorio a tu clicker para poder usarlo como llavero.' }}
+                        {{ 'Choose how you want to carry or hang your clicker.' if lang == 'en' else 'Elige cómo quieres llevar o colgar tu clicker.' }}
                     </p>
 
-                    <label class="extras-option" for="keychain-option">
 
+                    <label class="attachment-choice" for="attachment-none">
                         <input
-                            type="checkbox"
-                            id="keychain-option"
-                            name="extras"
-                            value="Keychain"
+                            type="radio"
+                            id="attachment-none"
+                            name="attachment_type"
+                            value="None"
+                            checked
                         >
-
                         <span>
-                            🔗 {{ 'Add Keychain Attachment' if lang == 'en' else 'Agregar Accesorio para Llavero' }}
+                            {{ 'No Attachment' if lang == 'en' else 'Sin Accesorio' }}
                         </span>
-
                     </label>
 
-                    <div id="keychain-charms-options" style="margin-top:20px;">
+
+                    <label class="attachment-choice" for="attachment-keychain">
+                        <input
+                            type="radio"
+                            id="attachment-keychain"
+                            name="attachment_type"
+                            value="Keychain"
+                        >
+                        <span>
+                            🔑 {{ 'Keychain Ring' if lang == 'en' else 'Aro para Llavero' }}
+                        </span>
+                    </label>
+
+
+                    <label class="attachment-choice" for="attachment-chain">
+                        <input
+                            type="radio"
+                            id="attachment-chain"
+                            name="attachment_type"
+                            value="Chain"
+                        >
+                        <span>
+                            ⛓️ {{ 'Wristlet Chain' if lang == 'en' else 'Cadena para la Muñeca' }}
+                        </span>
+                    </label>
+
+
+                    <div id="attachment-charms-options" style="margin-top:25px;">
 
                         <h4>
-                            {{ 'Keychain Charms' if lang == 'en' else 'Adornos para el Llavero' }}
+                            {{ 'Decorative Charms' if lang == 'en' else 'Adornos Decorativos' }}
                         </h4>
 
                         <p class="section-help">
-                            {{ 'Choose the charms you want around the keychain ring. Enable the keychain add-on to select them.' if lang == 'en' else 'Elige los adornos que quieres alrededor del aro. Activa el accesorio de llavero para seleccionarlos.' }}
+                            {{ 'Choose charms to add around your wristlet chain or keychain. Select an attachment first.' if lang == 'en' else 'Elige adornos para agregar a tu cadena o llavero. Primero selecciona un accesorio.' }}
                         </p>
 
-                        <label class="extras-option">
+
+                        <label class="extras-option sunflower-option">
                             <input
                                 type="checkbox"
                                 class="keychain-charm-option"
                                 name="keychain_charms"
-                                value="Flowers"
+                                value="Sunflower"
                                 disabled
                             >
+
+                            <img
+                                src="{{ url_for('static', filename='images/sunflower.png') }}"
+                                alt="Sunflower Charm"
+                            >
+
                             <span>
-                                🌸 {{ 'Flower Charm' if lang == 'en' else 'Adorno de Flor' }}
+                                🌻 {{ 'Sunflower Charm' if lang == 'en' else 'Adorno de Girasol' }}
                             </span>
                         </label>
+
 
                         <label class="extras-option">
                             <input
@@ -556,6 +756,7 @@
                                 🦋 {{ 'Butterfly Charm' if lang == 'en' else 'Adorno de Mariposa' }}
                             </span>
                         </label>
+
 
                         <label class="extras-option">
                             <input
@@ -575,11 +776,14 @@
                 </div>
 
 
+                <!-- CUSTOMER INFORMATION -->
+
                 <div class="builder-section">
 
                     <h3>
                         {{ 'Your Information' if lang == 'en' else 'Tu Información' }}
                     </h3>
+
 
                     <div class="control-group">
 
@@ -596,6 +800,7 @@
 
                     </div>
 
+
                     <div class="control-group">
 
                         <label for="email">
@@ -610,6 +815,7 @@
                         >
 
                     </div>
+
 
                     <div class="control-group">
 
@@ -660,6 +866,12 @@
 </footer>
 
 
+<!-- THREE.JS LIBRARIES -->
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+
 <script>
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -669,12 +881,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const keyColor = document.getElementById("key_color");
     const letterColor = document.getElementById("letter_color");
 
-    const preview = document.getElementById("clicker-preview");
+    const viewer = document.getElementById("clicker-3d-viewer");
     const symbolGrid = document.getElementById("symbol-grid");
 
-    const keychainOption = document.getElementById("keychain-option");
-    const charmOptions = document.querySelectorAll(".keychain-charm-option");
+    const attachmentOptions = document.querySelectorAll(
+        'input[name="attachment_type"]'
+    );
 
+    const baseStyleOptions = document.querySelectorAll(
+        'input[name="base_style"]'
+    );
+
+    const charmOptions = document.querySelectorAll(
+        ".keychain-charm-option"
+    );
+
+    let scene;
+    let camera;
+    let renderer;
+    let controls;
+    let clickerGroup;
+
+    let threeReady = false;
+
+
+    // -------------------------------------
+    // CHARACTER HANDLING
+    // -------------------------------------
 
     function getCharacters(value) {
 
@@ -699,85 +932,1239 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function updateClickerPreview() {
+    function getSelectedAttachment() {
 
-        preview.innerHTML = "";
-        preview.style.backgroundColor = baseColor.value;
+        const selected = document.querySelector(
+            'input[name="attachment_type"]:checked'
+        );
 
-        const characters = getCharacters(lettersInput.value);
+        return selected ? selected.value : "None";
+    }
 
-        characters.forEach(function (character, index) {
 
-            const key = document.createElement("div");
+    function getSelectedBaseStyle() {
 
-            key.className = "preview-key";
-            key.textContent = character;
-            key.style.backgroundColor = keyColor.value;
-            key.style.color = letterColor.value;
+        const selected = document.querySelector(
+            'input[name="base_style"]:checked'
+        );
 
-            if (index === 0 && keychainOption.checked) {
+        return selected ? selected.value : "Smooth";
+    }
 
-                const attachment = document.createElement("div");
-                attachment.className = "keychain-attachment";
 
-                const ring = document.createElement("div");
-                ring.className = "keychain-ring";
+    // -------------------------------------
+    // ROUNDED 3D SHAPE
+    // -------------------------------------
 
-                const connector = document.createElement("div");
-                connector.className = "keychain-connector";
+    function createRoundedShape(width, depth, radius) {
 
-                const attachmentPoint = document.createElement("div");
-                attachmentPoint.className = "keychain-attachment-point";
+        const shape = new THREE.Shape();
 
-                attachment.appendChild(ring);
-                attachment.appendChild(connector);
-                attachment.appendChild(attachmentPoint);
+        const x = -width / 2;
+        const y = -depth / 2;
 
-                charmOptions.forEach(function (checkbox) {
+        shape.moveTo(x + radius, y);
 
-                    if (!checkbox.checked) return;
+        shape.lineTo(x + width - radius, y);
+        shape.quadraticCurveTo(
+            x + width, y,
+            x + width, y + radius
+        );
 
-                    const charm = document.createElement("div");
-                    charm.className = "keychain-charm";
+        shape.lineTo(x + width, y + depth - radius);
+        shape.quadraticCurveTo(
+            x + width, y + depth,
+            x + width - radius, y + depth
+        );
 
-                    if (checkbox.value === "Flowers") {
-                        charm.classList.add("charm-flower");
-                        charm.textContent = "🌸";
+        shape.lineTo(x + radius, y + depth);
+        shape.quadraticCurveTo(
+            x, y + depth,
+            x, y + depth - radius
+        );
+
+        shape.lineTo(x, y + radius);
+        shape.quadraticCurveTo(
+            x, y,
+            x + radius, y
+        );
+
+        return shape;
+    }
+
+
+    function createRoundedBox(width, depth, height, color, radius) {
+
+        const shape = createRoundedShape(width, depth, radius);
+
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+            depth: height,
+            bevelEnabled: true,
+            bevelSegments: 4,
+            steps: 1,
+            bevelSize: 0.4,
+            bevelThickness: 0.35,
+            curveSegments: 12
+        });
+
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshStandardMaterial({
+            color: color,
+            roughness: 0.38,
+            metalness: 0.03
+        });
+
+        return new THREE.Mesh(geometry, material);
+    }
+
+
+    // -------------------------------------
+    // RIBBED BASE
+    // -------------------------------------
+
+    function createRibbedBase(width, depth, height, color) {
+
+        const group = new THREE.Group();
+
+        const body = createRoundedBox(
+            width,
+            depth,
+            height,
+            color,
+            3
+        );
+
+        group.add(body);
+
+
+        const ribMaterial = new THREE.MeshStandardMaterial({
+            color: color,
+            roughness: 0.32,
+            metalness: 0.03
+        });
+
+        const ribSpacing = 2.8;
+        const ribWidth = 0.65;
+        const ribDepth = 0.75;
+        const ribHeight = 3.1;
+
+        const ribCount = Math.max(
+            3,
+            Math.floor(width / ribSpacing)
+        );
+
+        const usableWidth = width - 5;
+
+        for (let i = 0; i < ribCount; i++) {
+
+            const x = -usableWidth / 2 +
+                (usableWidth * i / (ribCount - 1));
+
+            [-1, 1].forEach(function (side) {
+
+                const rib = createRoundedBox(
+                    ribWidth,
+                    ribDepth,
+                    ribHeight,
+                    color,
+                    0.2
+                );
+
+                rib.material = ribMaterial;
+
+                rib.position.set(
+                    x,
+                    side * (depth / 2 - 0.15),
+                    0.55
+                );
+
+                group.add(rib);
+
+            });
+
+        }
+
+        return group;
+    }
+
+
+    // -------------------------------------
+    // CREATE LETTER TEXTURE
+    // -------------------------------------
+
+    function createLetterTexture(character, color) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 256;
+        canvas.height = 256;
+
+        const context = canvas.getContext("2d");
+
+        context.clearRect(0, 0, 256, 256);
+
+        context.fillStyle = color;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+
+        context.font = "bold 145px Arial, sans-serif";
+
+        context.fillText(character, 128, 132, 220);
+
+        const texture = new THREE.CanvasTexture(canvas);
+
+        texture.needsUpdate = true;
+
+        return texture;
+    }
+
+
+    function createLetterLabel(character, color, x, y, z) {
+
+        const texture = createLetterTexture(character, color);
+
+        const material = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+
+        const geometry = new THREE.PlaneGeometry(11, 11);
+
+        const label = new THREE.Mesh(geometry, material);
+
+        label.position.set(x, y, z);
+
+        return label;
+    }
+
+
+    // -------------------------------------
+    // CREATE DECORATIVE EMOJI CHARMS
+    // -------------------------------------
+
+    function createCharm(x, y, z, emoji) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 128;
+        canvas.height = 128;
+
+        const context = canvas.getContext("2d");
+
+        context.beginPath();
+        context.arc(64, 64, 57, 0, Math.PI * 2);
+
+        context.fillStyle = "#ffffff";
+        context.fill();
+
+        context.strokeStyle = "#d8cbdc";
+        context.lineWidth = 5;
+        context.stroke();
+
+        context.font = "72px Arial";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText(emoji, 64, 67);
+
+        const texture = new THREE.CanvasTexture(canvas);
+
+        const material = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide
+        });
+
+        const geometry = new THREE.PlaneGeometry(7, 7);
+
+        const charm = new THREE.Mesh(geometry, material);
+
+        charm.position.set(x, y, z);
+
+        return charm;
+    }
+
+
+    // -------------------------------------
+    // CREATE SUNFLOWER IMAGE CHARM
+    // -------------------------------------
+
+    function createSunflowerCharm(x, y, z) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 256;
+        canvas.height = 256;
+
+        const context = canvas.getContext("2d");
+
+        const texture = new THREE.CanvasTexture(canvas);
+
+        texture.encoding = THREE.sRGBEncoding;
+
+        const material = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+
+        const charm = new THREE.Mesh(
+            new THREE.PlaneGeometry(8, 8),
+            material
+        );
+
+        charm.position.set(x, y, z);
+
+        const image = new Image();
+
+        image.onload = function () {
+
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            context.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            context.drawImage(
+                image,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const imageData = context.getImageData(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const pixels = imageData.data;
+
+            let minX = canvas.width;
+            let minY = canvas.height;
+            let maxX = 0;
+            let maxY = 0;
+
+            for (let py = 0; py < canvas.height; py++) {
+
+                for (let px = 0; px < canvas.width; px++) {
+
+                    const index =
+                        (py * canvas.width + px) * 4;
+
+                    const r = pixels[index];
+                    const g = pixels[index + 1];
+                    const b = pixels[index + 2];
+
+                    const brightness = (r + g + b) / 3;
+
+                    const colorDifference =
+                        Math.max(r, g, b) -
+                        Math.min(r, g, b);
+
+                    if (
+                        brightness > 210 &&
+                        colorDifference < 35
+                    ) {
+
+                        pixels[index + 3] = 0;
+
+                    } else {
+
+                        if (pixels[index + 3] > 10) {
+
+                            minX = Math.min(minX, px);
+                            minY = Math.min(minY, py);
+
+                            maxX = Math.max(maxX, px);
+                            maxY = Math.max(maxY, py);
+
+                        }
+
                     }
 
-                    if (checkbox.value === "Butterflies") {
-                        charm.classList.add("charm-butterfly");
-                        charm.textContent = "🦋";
-                    }
+                }
 
-                    if (checkbox.value === "Hearts") {
-                        charm.classList.add("charm-heart");
-                        charm.textContent = "❤️";
-                    }
-
-                    attachment.appendChild(charm);
-
-                });
-
-                key.appendChild(attachment);
             }
 
-            preview.appendChild(key);
+            context.putImageData(imageData, 0, 0);
+
+            if (maxX > minX && maxY > minY) {
+
+                const croppedCanvas =
+                    document.createElement("canvas");
+
+                croppedCanvas.width = maxX - minX + 1;
+                croppedCanvas.height = maxY - minY + 1;
+
+                const croppedContext =
+                    croppedCanvas.getContext("2d");
+
+                croppedContext.drawImage(
+                    canvas,
+                    minX,
+                    minY,
+                    croppedCanvas.width,
+                    croppedCanvas.height,
+                    0,
+                    0,
+                    croppedCanvas.width,
+                    croppedCanvas.height
+                );
+
+                texture.image = croppedCanvas;
+
+                const aspectRatio =
+                    croppedCanvas.width / croppedCanvas.height;
+
+                charm.geometry.dispose();
+
+                if (aspectRatio >= 1) {
+
+                    charm.geometry = new THREE.PlaneGeometry(
+                        8,
+                        8 / aspectRatio
+                    );
+
+                } else {
+
+                    charm.geometry = new THREE.PlaneGeometry(
+                        8 * aspectRatio,
+                        8
+                    );
+
+                }
+
+            } else {
+
+                texture.image = canvas;
+
+            }
+
+            texture.needsUpdate = true;
+
+        };
+
+
+        image.onerror = function () {
+
+            console.error(
+                "Could not load sunflower.png. Check static/images/sunflower.png"
+            );
+
+        };
+
+        image.src = "{{ url_for('static', filename='images/sunflower.png') }}";
+
+        return charm;
+    }
+
+
+    // -------------------------------------
+    // CREATE METAL MATERIAL
+    // -------------------------------------
+
+    function createMetalMaterial() {
+
+        return new THREE.MeshStandardMaterial({
+            color: "#b8b8b8",
+            metalness: 0.88,
+            roughness: 0.2
+        });
+    }
+
+
+    // -------------------------------------
+    // CREATE KEYCHAIN RING
+    // -------------------------------------
+
+    function createKeychainAttachment(baseWidth, baseHeight) {
+
+        const ringX = -baseWidth / 2 - 8;
+        const ringZ = baseHeight + 1;
+
+        const ringGeometry = new THREE.TorusGeometry(
+            5,
+            1,
+            12,
+            40
+        );
+
+        const ring = new THREE.Mesh(
+            ringGeometry,
+            createMetalMaterial()
+        );
+
+        ring.position.set(
+            ringX,
+            0,
+            ringZ
+        );
+
+        clickerGroup.add(ring);
+
+
+        const connectorGeometry = new THREE.CylinderGeometry(
+            1.1,
+            1.1,
+            5,
+            16
+        );
+
+        const connector = new THREE.Mesh(
+            connectorGeometry,
+            createMetalMaterial()
+        );
+
+        connector.rotation.x = Math.PI / 2;
+
+        connector.position.set(
+            ringX + 5,
+            0,
+            ringZ - 3
+        );
+
+        clickerGroup.add(connector);
+
+        return {
+            x: ringX,
+            y: 0,
+            z: ringZ - 9
+        };
+    }
+
+
+    // -------------------------------------
+    // CREATE LONG CLOSED OVAL WRISTLET CHAIN
+    // -------------------------------------
+
+    function createChainAttachment(baseWidth, baseHeight) {
+
+        const startX = -baseWidth / 2 - 1;
+
+        const radiusX = 20;
+        const radiusY = 14;
+
+        const centerX = startX - radiusX;
+        const centerY = 0;
+
+        const chainZ = baseHeight + 3;
+
+
+        const connector = new THREE.Mesh(
+            new THREE.TorusGeometry(1.8, 0.55, 12, 24),
+            createMetalMaterial()
+        );
+
+        connector.position.set(
+            startX,
+            centerY,
+            chainZ
+        );
+
+        clickerGroup.add(connector);
+
+
+        const points = [];
+
+        const segments = 80;
+
+        for (let i = 0; i < segments; i++) {
+
+            const angle = (i / segments) * Math.PI * 2;
+
+            points.push(
+                new THREE.Vector3(
+                    centerX + Math.cos(angle) * radiusX,
+                    centerY + Math.sin(angle) * radiusY,
+                    chainZ
+                )
+            );
+        }
+
+        const curve = new THREE.CatmullRomCurve3(
+            points,
+            true
+        );
+
+
+        const core = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 160, 0.22, 8, true),
+            createMetalMaterial()
+        );
+
+        clickerGroup.add(core);
+
+
+        const linkCount = 40;
+
+        for (let i = 0; i < linkCount; i++) {
+
+            const t = i / linkCount;
+
+            const position = curve.getPointAt(t);
+            const tangent = curve.getTangentAt(t).normalize();
+
+            const link = new THREE.Mesh(
+                new THREE.TorusGeometry(1.15, 0.4, 10, 20),
+                createMetalMaterial()
+            );
+
+            link.position.copy(position);
+
+            if (i % 2 === 0) {
+
+                link.quaternion.setFromUnitVectors(
+                    new THREE.Vector3(0, 0, 1),
+                    tangent
+                );
+
+            } else {
+
+                link.rotation.set(
+                    Math.PI / 2,
+                    0,
+                    Math.atan2(tangent.y, tangent.x)
+                );
+
+            }
+
+            clickerGroup.add(link);
+        }
+
+
+        return {
+            x: centerX,
+            y: centerY,
+            z: chainZ + 1,
+            radiusX: radiusX,
+            radiusY: radiusY,
+            isWristlet: true
+        };
+
+    }
+
+
+    // -------------------------------------
+    // ADD SELECTED CHARMS
+    // -------------------------------------
+
+    function addSelectedCharms(attachmentPosition) {
+
+        const selectedCharms = [];
+
+        charmOptions.forEach(function (checkbox) {
+
+            if (checkbox.checked) {
+                selectedCharms.push(checkbox.value);
+            }
+
+        });
+
+
+        selectedCharms.forEach(function (charmName, index) {
+
+            let emoji = "🌸";
+
+            if (charmName === "Sunflower") {
+                emoji = "🌻";
+            }
+
+            if (charmName === "Butterflies") {
+                emoji = "🦋";
+            }
+
+            if (charmName === "Hearts") {
+                emoji = "❤️";
+            }
+
+
+            let charmX;
+            let charmY;
+            let charmZ;
+
+
+            if (attachmentPosition.isWristlet) {
+
+                const angle =
+                    (-Math.PI / 2) +
+                    (index * (Math.PI * 2 / selectedCharms.length));
+
+                const charmRadiusX = attachmentPosition.radiusX + 3;
+                const charmRadiusY = attachmentPosition.radiusY + 3;
+
+                charmX =
+                    attachmentPosition.x +
+                    Math.cos(angle) * charmRadiusX;
+
+                charmY =
+                    attachmentPosition.y +
+                    Math.sin(angle) * charmRadiusY;
+
+                charmZ = attachmentPosition.z + 1;
+
+            } else {
+
+                const offsets = [
+                    { x: 6, y: -3, z: -2 },
+                    { x: 8, y: 3, z: -5 },
+                    { x: -2, y: 6, z: -7 }
+                ];
+
+                const offset = offsets[index % offsets.length];
+
+                charmX = attachmentPosition.x + offset.x;
+                charmY = attachmentPosition.y + offset.y;
+                charmZ = attachmentPosition.z + offset.z;
+
+            }
+
+
+            let charm;
+
+            if (charmName === "Sunflower") {
+
+                charm = createSunflowerCharm(
+                    charmX,
+                    charmY,
+                    charmZ
+                );
+
+            } else {
+
+                charm = createCharm(
+                    charmX,
+                    charmY,
+                    charmZ,
+                    emoji
+                );
+
+            }
+
+            clickerGroup.add(charm);
 
         });
 
     }
 
 
-    function updateKeychainPreview() {
+    // -------------------------------------
+    // AUTOMATIC MODEL FRAMING
+    // -------------------------------------
 
-        const keychainSelected = keychainOption.checked;
+    const defaultViewDirection = new THREE.Vector3(
+        55,
+        -75,
+        65
+    ).normalize();
+
+
+    function fitClickerInView() {
+
+        if (!camera || !controls || !clickerGroup) return;
+
+        clickerGroup.updateMatrixWorld(true);
+
+        // Include every object in the model:
+        // clicker, chain, keychain and decorative charms.
+        const box = new THREE.Box3().setFromObject(clickerGroup);
+
+        if (box.isEmpty()) return;
+
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        const radius = Math.max(size.length() / 2, 10);
+
+        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+
+        const horizontalFov = 2 * Math.atan(
+            Math.tan(verticalFov / 2) * camera.aspect
+        );
+
+        const limitingFov = Math.min(
+            verticalFov,
+            horizontalFov
+        );
+
+        // Extra margin around the entire design.
+        const distance = (
+            radius / Math.sin(limitingFov / 2)
+        ) * 1.25;
+
+        // Allow enough zoom range for large designs.
+        controls.minDistance = Math.max(5, radius * 0.35);
+        controls.maxDistance = Math.max(500, distance * 3);
+
+        // Recenter on the complete model.
+        controls.target.copy(center);
+
+        // Return to the default viewing angle at the fitted distance.
+        camera.position.copy(center).add(
+            defaultViewDirection.clone().multiplyScalar(distance)
+        );
+
+        controls.update();
+
+    }
+
+
+    // -------------------------------------
+    // INITIALIZE THREE.JS
+    // -------------------------------------
+
+    function initialize3D() {
+
+        if (!window.THREE || !THREE.OrbitControls) {
+
+            viewer.innerHTML =
+                '<div class="viewer-error">' +
+                "{{ 'The 3D preview could not load. Please refresh the page.' if lang == 'en' else 'No se pudo cargar la vista previa 3D. Actualiza la página.' }}" +
+                '</div>';
+
+            return;
+        }
+
+        scene = new THREE.Scene();
+
+        scene.background = new THREE.Color("#f8f4fb");
+
+        camera = new THREE.PerspectiveCamera(
+            40,
+            viewer.clientWidth / viewer.clientHeight,
+            0.1,
+            1000
+        );
+
+        // Z is the vertical axis used by the clicker model.
+        camera.up.set(0, 0, 1);
+        camera.position.set(55, -75, 65);
+
+
+        renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: false
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.setSize(
+            viewer.clientWidth,
+            viewer.clientHeight
+        );
+
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        viewer.innerHTML = "";
+        viewer.appendChild(renderer.domElement);
+
+
+        const ambientLight = new THREE.AmbientLight(
+            0xffffff,
+            0.8
+        );
+
+        scene.add(ambientLight);
+
+
+        const mainLight = new THREE.DirectionalLight(
+            0xffffff,
+            1.0
+        );
+
+        mainLight.position.set(35, -40, 80);
+
+        mainLight.castShadow = true;
+        mainLight.shadow.mapSize.width = 1024;
+        mainLight.shadow.mapSize.height = 1024;
+        mainLight.shadow.camera.near = 1;
+        mainLight.shadow.camera.far = 250;
+
+        scene.add(mainLight);
+
+
+        const fillLight = new THREE.DirectionalLight(
+            0xffffff,
+            0.45
+        );
+
+        fillLight.position.set(-40, 35, 45);
+
+        scene.add(fillLight);
+
+
+        const groundGeometry = new THREE.PlaneGeometry(
+            300,
+            300
+        );
+
+        const groundMaterial = new THREE.MeshStandardMaterial({
+            color: "#f8f4fb",
+            roughness: 1
+        });
+
+        const ground = new THREE.Mesh(
+            groundGeometry,
+            groundMaterial
+        );
+
+        ground.position.z = -1;
+        ground.receiveShadow = true;
+
+        scene.add(ground);
+
+
+        // -------------------------------------
+        // ORBIT CONTROLS
+        // -------------------------------------
+
+        controls = new THREE.OrbitControls(
+            camera,
+            renderer.domElement
+        );
+
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+
+        controls.enablePan = false;
+
+        controls.enableRotate = true;
+        controls.enableZoom = true;
+
+        // Allow rotation above and below the model.
+        controls.minPolarAngle = 0.05;
+        controls.maxPolarAngle = Math.PI - 0.05;
+
+        // These are updated automatically for each design.
+        controls.minDistance = 10;
+        controls.maxDistance = 500;
+
+        controls.target.set(0, 0, 4);
+
+        // Keep automatic rotation disabled.
+        controls.autoRotate = false;
+
+
+        // -------------------------------------
+        // VIEWER ZOOM AND RESET CONTROLS
+        // -------------------------------------
+
+        function zoomCamera(factor) {
+
+            if (!camera || !controls) return;
+
+            const direction = new THREE.Vector3().subVectors(
+                camera.position,
+                controls.target
+            );
+
+            const currentDistance = direction.length();
+
+            const nextDistance = THREE.MathUtils.clamp(
+                currentDistance * factor,
+                controls.minDistance,
+                controls.maxDistance
+            );
+
+            direction.setLength(nextDistance);
+
+            camera.position.copy(controls.target).add(direction);
+
+            controls.update();
+
+        }
+
+
+        document.getElementById("zoom-in").addEventListener("click", function () {
+            zoomCamera(0.85);
+        });
+
+
+        document.getElementById("zoom-out").addEventListener("click", function () {
+            zoomCamera(1.18);
+        });
+
+
+        document.getElementById("reset-view").addEventListener("click", function () {
+            fitClickerInView();
+        });
+
+
+        clickerGroup = new THREE.Group();
+
+        scene.add(clickerGroup);
+
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            controls.update();
+
+            renderer.render(scene, camera);
+
+        }
+
+        animate();
+
+
+        // -------------------------------------
+        // RESPONSIVE VIEWER
+        // -------------------------------------
+
+        window.addEventListener("resize", function () {
+
+            if (!renderer || !camera) return;
+
+            const width = viewer.clientWidth;
+            const height = viewer.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+
+            // Refit the complete model when the viewer changes size.
+            fitClickerInView();
+
+        });
+
+
+        threeReady = true;
+
+        updateClickerPreview();
+
+    }
+
+
+    // -------------------------------------
+    // BUILD THE CLICKER MODEL
+    // -------------------------------------
+
+    function updateClickerPreview() {
+
+        if (!threeReady) return;
+
+        while (clickerGroup.children.length > 0) {
+
+            const object = clickerGroup.children[0];
+
+            clickerGroup.remove(object);
+
+            object.traverse(function (child) {
+
+                if (child.geometry) {
+                    child.geometry.dispose();
+                }
+
+                if (child.material) {
+
+                    if (Array.isArray(child.material)) {
+
+                        child.material.forEach(function (material) {
+
+                            if (material.map) {
+                                material.map.dispose();
+                            }
+
+                            material.dispose();
+
+                        });
+
+                    } else {
+
+                        if (child.material.map) {
+                            child.material.map.dispose();
+                        }
+
+                        child.material.dispose();
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        const characters = getCharacters(
+            lettersInput.value
+        );
+
+
+        if (characters.length === 0) {
+            characters.push(" ");
+        }
+
+
+        const baseHex = baseColor.value;
+        const keyHex = keyColor.value;
+        const letterHex = letterColor.value;
+
+
+        const spacing = 19;
+
+        const baseWidth =
+            (characters.length - 1) * spacing + 24;
+
+        const baseDepth = 18;
+        const baseHeight = 5;
+
+
+        // BASE STYLE
+
+        const baseStyle = getSelectedBaseStyle();
+
+        let base;
+
+        if (baseStyle === "Ribbed") {
+
+            base = createRibbedBase(
+                baseWidth,
+                baseDepth,
+                baseHeight,
+                baseHex
+            );
+
+        } else {
+
+            base = createRoundedBox(
+                baseWidth,
+                baseDepth,
+                baseHeight,
+                baseHex,
+                3
+            );
+
+        }
+
+        clickerGroup.add(base);
+
+
+        // KEYCAPS
+
+        characters.forEach(function (character, index) {
+
+            const x =
+                (index - (characters.length - 1) / 2) * spacing;
+
+
+            const lowerKey = createRoundedBox(
+                17.5,
+                17,
+                2.5,
+                keyHex,
+                1.8
+            );
+
+            lowerKey.position.set(
+                x,
+                0,
+                baseHeight
+            );
+
+            clickerGroup.add(lowerKey);
+
+
+            const upperKey = createRoundedBox(
+                12,
+                12,
+                7.5,
+                keyHex,
+                1.5
+            );
+
+            upperKey.position.set(
+                x,
+                0,
+                baseHeight + 2.5
+            );
+
+            clickerGroup.add(upperKey);
+
+
+            const label = createLetterLabel(
+                character,
+                letterHex,
+                x,
+                0,
+                baseHeight + 2.5 + 7.5 + 0.5
+            );
+
+            clickerGroup.add(label);
+
+        });
+
+
+        // ATTACHMENT
+
+        const attachmentType = getSelectedAttachment();
+
+        let attachmentPosition = null;
+
+
+        if (attachmentType === "Keychain") {
+
+            attachmentPosition = createKeychainAttachment(
+                baseWidth,
+                baseHeight
+            );
+
+        } else if (attachmentType === "Chain") {
+
+            attachmentPosition = createChainAttachment(
+                baseWidth,
+                baseHeight
+            );
+
+        }
+
+
+        // DECORATIVE CHARMS
+
+        if (attachmentPosition) {
+
+            addSelectedCharms(attachmentPosition);
+
+        }
+
+
+        // Automatically fit the complete model, including attachments.
+        fitClickerInView();
+
+    }
+
+
+    // -------------------------------------
+    // UPDATE ATTACHMENT OPTIONS
+    // -------------------------------------
+
+    function updateAttachmentOptions() {
+
+        const attachmentSelected =
+            getSelectedAttachment() !== "None";
+
 
         charmOptions.forEach(function (checkbox) {
 
-            checkbox.disabled = !keychainSelected;
+            checkbox.disabled = !attachmentSelected;
 
-            if (!keychainSelected) {
+            if (!attachmentSelected) {
                 checkbox.checked = false;
             }
 
@@ -788,9 +2175,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // -------------------------------------
+    // LETTER INPUT
+    // -------------------------------------
+
     lettersInput.addEventListener("input", function () {
 
-        const limitedValue = limitCharacters(lettersInput.value);
+        const limitedValue = limitCharacters(
+            lettersInput.value
+        );
 
         if (lettersInput.value !== limitedValue) {
             lettersInput.value = limitedValue;
@@ -801,6 +2194,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // -------------------------------------
+    // SYMBOL BUTTONS
+    // -------------------------------------
+
     symbolGrid.addEventListener("click", function (event) {
 
         const button = event.target.closest(".symbol-button");
@@ -809,7 +2206,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const symbol = button.dataset.symbol;
 
-        const currentCharacters = getCharacters(lettersInput.value);
+        const currentCharacters = getCharacters(
+            lettersInput.value
+        );
 
         if (currentCharacters.length >= 6) {
 
@@ -829,24 +2228,73 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // All three color pickers update the live preview.
+    // -------------------------------------
+    // COLOR PICKERS
+    // -------------------------------------
 
-    baseColor.addEventListener("input", updateClickerPreview);
-    keyColor.addEventListener("input", updateClickerPreview);
-    letterColor.addEventListener("input", updateClickerPreview);
+    baseColor.addEventListener(
+        "input",
+        updateClickerPreview
+    );
+
+    keyColor.addEventListener(
+        "input",
+        updateClickerPreview
+    );
+
+    letterColor.addEventListener(
+        "input",
+        updateClickerPreview
+    );
 
 
-    keychainOption.addEventListener("change", updateKeychainPreview);
+    // -------------------------------------
+    // BASE STYLE LISTENERS
+    // -------------------------------------
 
+    baseStyleOptions.forEach(function (option) {
 
-    charmOptions.forEach(function (checkbox) {
-
-        checkbox.addEventListener("change", updateClickerPreview);
+        option.addEventListener(
+            "change",
+            updateClickerPreview
+        );
 
     });
 
 
-    updateKeychainPreview();
+    // -------------------------------------
+    // ATTACHMENT LISTENERS
+    // -------------------------------------
+
+    attachmentOptions.forEach(function (option) {
+
+        option.addEventListener(
+            "change",
+            updateAttachmentOptions
+        );
+
+    });
+
+
+    // -------------------------------------
+    // CHARM LISTENERS
+    // -------------------------------------
+
+    charmOptions.forEach(function (checkbox) {
+
+        checkbox.addEventListener(
+            "change",
+            updateClickerPreview
+        );
+
+    });
+
+
+    // -------------------------------------
+    // START
+    // -------------------------------------
+
+    initialize3D();
 
 });
 
