@@ -324,14 +324,6 @@
             font-size: 14px;
         }
 
-        .sunflower-option img {
-            width: 58px;
-            height: 58px;
-            object-fit: contain;
-            border-radius: 9px;
-            margin-right: 3px;
-        }
-
         .builder-submit {
             width: 100%;
             min-height: 52px;
@@ -356,53 +348,237 @@
             margin: 0 auto 18px;
         }
 
-        @media (max-width: 900px) {
-            .builder-layout {
-                grid-template-columns: 1fr;
-            }
+        /* Cleaner two-panel customizer */
+        .builder-container { max-width: 1500px; padding: 24px clamp(14px, 2.5vw, 34px); }
+        .builder-heading { margin-bottom: 26px; }
+        .builder-heading .subtitle { color: #9b5d87; letter-spacing: 2.2px; }
+        .builder-heading h1 { font-weight: 800; letter-spacing: -0.8px; }
+        .builder-layout { grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr); gap: 22px; align-items: start; }
+        .builder-preview, .builder-controls {
+            padding: clamp(18px, 2vw, 28px); border: 1px solid #e9e2ec; border-radius: 20px;
+            box-shadow: 0 12px 34px rgba(42, 26, 48, .07); background: #fff;
+        }
+        .builder-preview { position: sticky; top: 18px; }
+        .builder-preview h2, .builder-controls h2 { font-size: 19px; font-weight: 800; margin-bottom: 18px; }
+        .preview-area { min-height: 500px; padding: 12px; background: linear-gradient(145deg, #f8f4fa, #f1ebf5); border-color: #e9e0ed; }
+        #clicker-3d-viewer { height: 450px; background: radial-gradient(circle at 50% 45%, #fff 0%, #f8f3fa 72%); }
+        .preview-title { color: #8b718d; font-size: 11px; letter-spacing: 1.7px; }
+        .viewer-controls button { min-width: 44px; border-radius: 10px; }
+        .viewer-help { max-width: 440px; margin-left: auto; margin-right: auto; }
+        .builder-controls { background: #fff; }
+        #clicker-form > .control-group,
+        #clicker-form > .builder-section {
+            border: 1px solid #ece6ef; border-radius: 15px; background: #fdfcfe;
+            padding: 18px; margin: 0 0 14px;
+        }
+        #clicker-form > .control-group > label,
+        #clicker-form > .control-group > .section-label,
+        .builder-section h3 { font-size: 14px; font-weight: 800; letter-spacing: .01em; color: #342b38; }
+        .section-help { margin-top: 5px; margin-bottom: 12px; }
+        .control-group input:not([type="checkbox"]):not([type="color"]):not([type="radio"]),
+        .control-group textarea { border-color: #e4dce8; background: #fff; }
+        #letters { font-size: 17px !important; font-weight: 700; letter-spacing: .04em; min-height: 50px; }
+        .symbol-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+        .symbol-button { min-height: 48px; font-size: 23px; background: #fff; }
+        .base-style-group { margin-bottom: 15px; }
+        .color-picker-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 0 0 14px;
+            padding: 15px;
+            border: 1px solid #ece6ef;
+            border-radius: 15px;
+            background: #fdfcfe;
+        }
+        .color-picker-card { min-width: 0; padding: 13px; border: 1px solid #e8e0eb; border-radius: 12px; background: #fff; }
+        .color-picker-card > label { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 750; color: #403544; }
+        .color-picker-card > input[type="color"] { width: 100%; height: 45px; padding: 4px; border-radius: 9px; }
 
-            .builder-preview {
-                position: static;
-            }
-
-            .preview-area {
-                min-height: 390px;
-            }
-
-            #clicker-3d-viewer {
-                height: 350px;
-            }
+        /* Friendly combined key/letter editor */
+        .key-color-slots {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 9px;
+            margin: 14px 0 4px;
+        }
+        .key-color-slot {
+            min-width: 0;
+            min-height: 76px;
+            padding: 7px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 2px solid #e8e1eb;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #f4f1f5;
+            color: #302832;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 750;
+            transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+        }
+        .key-color-slot:hover { transform: translateY(-2px); }
+        .key-color-slot.active {
+            border-color: #a85d91;
+            box-shadow: 0 0 0 3px rgba(168,93,145,.13);
+        }
+        .key-color-slot .key-preview-letter {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 850;
+            box-shadow: 0 3px 0 rgba(0,0,0,.12);
+            border: 1px solid rgba(0,0,0,.09);
+        }
+        .selected-key-editor {
+            margin-top: 14px;
+            padding: 14px;
+            border: 1px solid #e9e1ec;
+            border-radius: 13px;
+            background: #fbf9fc;
+        }
+        .selected-key-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #403544;
+        }
+        .selected-key-heading span { color: #8a7e8d; font-size: 12px; }
+        .key-color-picker-row,
+        .letter-color-picker-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            border: 1px solid #e9e1ec;
+            border-radius: 10px;
+            background: #fff;
+        }
+        .key-color-picker-row label,
+        .letter-color-picker-row label {
+            flex: 1 1 110px;
+            margin: 0;
+            font-size: 13px;
+            font-weight: 750;
+            color: #302832;
+        }
+        .key-color-picker-row input[type="color"],
+        .letter-color-picker-row input[type="color"] {
+            width: 46px;
+            height: 38px;
+            padding: 3px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .key-color-hex,
+        .letter-color-hex {
+            min-width: 66px;
+            text-align: left;
+            font: 700 11px ui-monospace, monospace;
+            color: #665b69;
+        }
+        .inline-apply-btn {
+            padding: 8px 11px;
+            border: 1px solid #e5d9e5;
+            border-radius: 9px;
+            background: #fdf9fc;
+            color: #58445c;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .inline-apply-btn:hover {
+            background: #fbf1f8;
+            border-color: #c58bb2;
         }
 
-        @media (max-width: 600px) {
-            .builder-container {
-                margin: 20px auto 40px;
-                padding: 12px;
-            }
+        /* Color mix preset section */
+        .color-mix-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #ece4ef;
+        }
+        .color-mix-title {
+            display: block;
+            font-size: 13px;
+            font-weight: 750;
+            color: #342b38;
+            margin-bottom: 4px;
+        }
+        .mix-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .mix-actions select {
+            flex: 1 1 170px;
+            min-width: 140px;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid #e4dce6;
+            border-radius: 9px;
+            background: #fff;
+            color: #403642;
+            font: inherit;
+            font-size: 13px;
+        }
+        .mix-actions button {
+            flex: 1 1 120px;
+            min-height: 40px;
+            padding: 9px 12px;
+            border: 1px solid #e5d9e5;
+            border-radius: 9px;
+            background: #fff;
+            color: #58445c;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .mix-actions button:hover {
+            background: #fbf1f8;
+            border-color: #c58bb2;
+        }
 
-            .builder-preview,
-            .builder-controls {
-                padding: 18px;
-                border-radius: 15px;
-            }
+        .builder-section { border-top: 0; padding-top: 18px; margin-top: 0; }
+        .builder-section h3 { margin-bottom: 6px; }
+        .builder-section h4 { font-weight: 750; }
+        .attachment-choice, .extras-option { border-color: #e9e2ec; }
+        .builder-submit { min-height: 54px; border-radius: 12px; font-size: 14px; }
 
-            .preview-area {
-                min-height: 330px;
-                padding: 10px;
-            }
-
-            #clicker-3d-viewer {
-                height: 300px;
-            }
-
-            .symbol-grid {
-                gap: 7px;
-            }
-
-            .symbol-button {
-                min-height: 50px;
-                font-size: 23px;
-            }
+        @media (max-width: 980px) {
+            .builder-layout { grid-template-columns: 1fr; }
+            .builder-preview { position: static; }
+            #clicker-3d-viewer { height: 390px; }
+            .preview-area { min-height: 440px; }
+        }
+        @media (max-width: 560px) {
+            .builder-container { padding: 12px; }
+            .builder-preview, .builder-controls { padding: 14px; }
+            #clicker-3d-viewer { height: 320px; }
+            .preview-area { min-height: 360px; }
+            #clicker-form > .control-group, #clicker-form > .builder-section { padding: 14px; }
+            .key-color-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .key-color-slot { min-height: 68px; }
+            .selected-key-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+            .inline-apply-btn { width: 100%; }
         }
     </style>
 </head>
@@ -507,7 +683,7 @@
         <section class="builder-controls">
 
             <h2>
-                {{ 'Customize Your Clicker' if lang == 'en' else 'Personaliza Tu Clicker' }}
+                {{ 'Design Your Clicker' if lang == 'en' else 'Diseña Tu Clicker' }}
             </h2>
 
             <form method="POST" id="clicker-form">
@@ -515,7 +691,7 @@
                 <div class="control-group">
 
                     <label for="letters">
-                        {{ 'Enter Your Name or Letters (maximum 6 keys)' if lang == 'en' else 'Escribe Tu Nombre o Letras (máximo 6 teclas)' }}
+                        {{ '1. Your Name or Letters' if lang == 'en' else '1. Tu Nombre o Letras' }}
                     </label>
 
                     <input
@@ -570,12 +746,12 @@
                 </div>
 
 
-                <!-- BASE STYLE -->
+                <!-- BASE STYLE AND COLORS -->
 
-                <div class="control-group">
+                <div class="control-group base-style-group">
 
                     <span class="section-label">
-                        {{ 'Base Style' if lang == 'en' else 'Estilo de la Base' }}
+                        {{ '2. Base Style & Colors' if lang == 'en' else '2. Estilo y Colores de la Base' }}
                     </span>
 
                     <p class="section-help">
@@ -612,51 +788,103 @@
 
                 <!-- COLORS -->
 
-                <div class="control-group">
+                <div class="color-picker-grid" aria-label="Base and key colors">
+                    <div class="color-picker-card">
+                        <label for="base_color">
+                            {{ 'Base Color' if lang == 'en' else 'Color de la Base' }}
+                        </label>
+                        <input
+                            type="color"
+                            name="base_color"
+                            id="base_color"
+                            value="#FDC6EB"
+                        >
+                        <p class="section-help">{{ 'Changes the main body.' if lang == 'en' else 'Cambia el cuerpo principal.' }}</p>
+                    </div>
 
-                    <label for="base_color">
-                        {{ 'Base Color' if lang == 'en' else 'Color de la Base' }}
-                    </label>
+                    <div class="color-picker-card key-color-card" id="key-customizer-card">
+                        <label>
+                            {{ '3. Customize Your Letters & Keys' if lang == 'en' else '3. Personaliza Tus Letras y Teclas' }}
+                        </label>
+                        <p class="section-help">
+                            {{ 'Tap any key below to customize its keycap and letter colors, or try a pre-made Color Mix.' if lang == 'en' else 'Toca cualquier tecla para cambiar el color de la tecla y de su letra, o prueba una Mezcla de Colores.' }}
+                        </p>
 
-                    <input
-                        type="color"
-                        name="base_color"
-                        id="base_color"
-                        value="#FDC6EB"
-                    >
+                        <div class="key-color-slots" id="key-color-slots" aria-label="Click a letter to customize its key"></div>
 
-                </div>
+                        <div id="selected-key-editor" class="selected-key-editor">
+                            <div class="selected-key-heading">
+                                <strong id="active-key-label">H · Key #1</strong>
+                                <span>{{ 'Customize this key' if lang == 'en' else 'Personaliza esta tecla' }}</span>
+                            </div>
 
+                            <div class="key-color-picker-row">
+                                <label for="key_color">{{ 'Keycap color' if lang == 'en' else 'Color de la tecla' }}</label>
+                                <input
+                                    type="color"
+                                    name="key_color"
+                                    id="key_color"
+                                    value="#FF0000"
+                                >
+                                <span class="key-color-hex" id="key-color-hex">#FF0000</span>
+                                <button type="button" class="inline-apply-btn" id="apply-all-key-colors-btn">
+                                    {{ 'Apply to All Keys' if lang == 'en' else 'Aplicar a Todas las Teclas' }}
+                                </button>
+                            </div>
 
-                <div class="control-group">
+                            <div class="letter-color-picker-row">
+                                <label for="letter_color">{{ 'Letter color' if lang == 'en' else 'Color de la letra' }}</label>
+                                <input
+                                    type="color"
+                                    name="letter_color"
+                                    id="letter_color"
+                                    value="#222222"
+                                >
+                                <span class="letter-color-hex" id="letter-color-hex">#222222</span>
+                                <button type="button" class="inline-apply-btn" id="apply-all-letter-colors-btn">
+                                    {{ 'Apply to All Letters' if lang == 'en' else 'Aplicar a Todas las Letras' }}
+                                </button>
+                            </div>
 
-                    <label for="key_color">
-                        {{ 'Key Color' if lang == 'en' else 'Color de las Teclas' }}
-                    </label>
+                            <div class="color-mix-section">
+                                <span class="color-mix-title">
+                                    ✨ {{ 'Or Try a Color Mix (All Keys)' if lang == 'en' else 'O Prueba una Mezcla de Colores (Todas las Teclas)' }}
+                                </span>
+                                <p class="section-help" style="margin-bottom: 6px;">
+                                    {{ 'Pick a ready-made color theme to automatically style every key and letter.' if lang == 'en' else 'Elige una combinación lista para pintar automáticamente todas las teclas y letras.' }}
+                                </p>
+                                <div class="mix-actions">
+                                    <select id="color-mix-preset" aria-label="Choose a color combination">
+                                        <option value="rainbow">{{ 'Rainbow Pop' if lang == 'en' else 'Arcoíris' }}</option>
+                                        <option value="ocean">{{ 'Ocean Breeze' if lang == 'en' else 'Brisa del Océano' }}</option>
+                                        <option value="sunset">{{ 'Sunset Glow' if lang == 'en' else 'Atardecer' }}</option>
+                                        <option value="pastel">{{ 'Pastel Dreams' if lang == 'en' else 'Pasteles' }}</option>
+                                        <option value="candy">{{ 'Candy Shop' if lang == 'en' else 'Dulces' }}</option>
+                                        <option value="christmas">{{ 'Christmas Cheer' if lang == 'en' else 'Navidad' }}</option>
+                                        <option value="neon">{{ 'Neon Nights' if lang == 'en' else 'Neón' }}</option>
+                                        <option value="monochrome">{{ 'Black & White' if lang == 'en' else 'Blanco y Negro' }}</option>
+                                        <option value="berry">{{ 'Berry Bliss' if lang == 'en' else 'Frutos Rojos' }}</option>
+                                        <option value="lavender">{{ 'Lavender Fields' if lang == 'en' else 'Lavanda' }}</option>
+                                        <option value="earth">{{ 'Earthy Tones' if lang == 'en' else 'Tonos Tierra' }}</option>
+                                        <option value="tropical">{{ 'Tropical Punch' if lang == 'en' else 'Tropical' }}</option>
+                                        <option value="mermaid">{{ 'Mermaid Dreams' if lang == 'en' else 'Sirena' }}</option>
+                                        <option value="cherry">{{ 'Cherry Blossom' if lang == 'en' else 'Cerezo en Flor' }}</option>
+                                        <option value="galaxy">{{ 'Galaxy' if lang == 'en' else 'Galaxia' }}</option>
+                                        <option value="gold">{{ 'Black & Gold' if lang == 'en' else 'Negro y Dorado' }}</option>
+                                    </select>
+                                    <button type="button" id="letter-spectrum-btn">
+                                        {{ 'Apply Color Mix' if lang == 'en' else 'Aplicar Mezcla' }}
+                                    </button>
+                                    <button type="button" id="reset-key-colors-btn">
+                                        {{ 'Reset Colors' if lang == 'en' else 'Restablecer Colores' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
-                    <input
-                        type="color"
-                        name="key_color"
-                        id="key_color"
-                        value="#FF0000"
-                    >
-
-                </div>
-
-
-                <div class="control-group">
-
-                    <label for="letter_color">
-                        {{ 'Letter Color' if lang == 'en' else 'Color de las Letras' }}
-                    </label>
-
-                    <input
-                        type="color"
-                        name="letter_color"
-                        id="letter_color"
-                        value="#222222"
-                    >
-
+                        <input type="hidden" name="key_colors" id="key_colors" value="[]">
+                        <input type="hidden" name="letter_colors" id="letter_colors" value="[]">
+                    </div>
                 </div>
 
 
@@ -665,7 +893,7 @@
                 <div class="builder-section">
 
                     <h3>
-                        {{ 'Choose Your Attachment' if lang == 'en' else 'Elige Tu Accesorio' }}
+                        {{ '4. Attachments & Charms' if lang == 'en' else '4. Accesorios y Adornos' }}
                     </h3>
 
                     <p class="section-help">
@@ -724,22 +952,16 @@
                         </p>
 
 
-                        <label class="extras-option sunflower-option">
+                        <label class="extras-option">
                             <input
                                 type="checkbox"
                                 class="keychain-charm-option"
                                 name="keychain_charms"
-                                value="Sunflower"
+                                value="Flower Clickers"
                                 disabled
                             >
-
-                            <img
-                                src="{{ url_for('static', filename='images/sunflower.png') }}"
-                                alt="Sunflower Charm"
-                            >
-
                             <span>
-                                🌻 {{ 'Sunflower Charm' if lang == 'en' else 'Adorno de Girasol' }}
+                                🌸 {{ 'Flower Clickers' if lang == 'en' else 'Adornos de Flores' }}
                             </span>
                         </label>
 
@@ -781,7 +1003,7 @@
                 <div class="builder-section">
 
                     <h3>
-                        {{ 'Your Information' if lang == 'en' else 'Tu Información' }}
+                        {{ '5. Your Information' if lang == 'en' else '5. Tu Información' }}
                     </h3>
 
 
@@ -870,6 +1092,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 
 
 <script>
@@ -879,7 +1102,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const lettersInput = document.getElementById("letters");
     const baseColor = document.getElementById("base_color");
     const keyColor = document.getElementById("key_color");
+    const keyColorSlots = document.getElementById("key-color-slots");
+    const activeKeyLabel = document.getElementById("active-key-label");
+    const keyColorHex = document.getElementById("key-color-hex");
+    const keyColorsInput = document.getElementById("key_colors");
+    const resetKeyColorsButton = document.getElementById("reset-key-colors-btn");
+    const applyAllKeyColorsButton = document.getElementById("apply-all-key-colors-btn");
     const letterColor = document.getElementById("letter_color");
+    const letterColorHex = document.getElementById("letter-color-hex");
+    const letterColorsInput = document.getElementById("letter_colors");
+    const spectrumLettersButton = document.getElementById("letter-spectrum-btn");
+    const applyAllLetterColorsButton = document.getElementById("apply-all-letter-colors-btn");
+    const selectedKeyEditor = document.getElementById("selected-key-editor");
+    const colorMixPreset = document.getElementById("color-mix-preset");
+
+    const DEFAULT_LETTER_COLOR = "#222222";
+    let perLetterColors = Array(6).fill(DEFAULT_LETTER_COLOR);
+    const DEFAULT_KEY_COLOR = "#ff0000";
+    let perKeyColors = Array(6).fill(DEFAULT_KEY_COLOR);
+    let selectedKeyIndex = 0;
+    let selectedLetterIndex = 0;
 
     const viewer = document.getElementById("clicker-3d-viewer");
     const symbolGrid = document.getElementById("symbol-grid");
@@ -904,99 +1146,212 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let threeReady = false;
 
-
-    // -------------------------------------
-    // CHARACTER HANDLING
-    // -------------------------------------
+    let flowerClickerGeometry = null;
+    let flowerClickerLoading = false;
+    let cachedKeycapGeometry = null;
 
     function getCharacters(value) {
-
         if (typeof Intl.Segmenter === "function") {
-
             const segmenter = new Intl.Segmenter(undefined, {
                 granularity: "grapheme"
             });
-
             return Array.from(
                 segmenter.segment(value),
                 item => item.segment
             );
         }
-
         return Array.from(value);
     }
-
 
     function limitCharacters(value) {
         return getCharacters(value).slice(0, 6).join("");
     }
 
+    function getCurrentCharacters() {
+        return getCharacters(lettersInput.value);
+    }
+
+    function updateKeyColorsFormValue() {
+        const characters = getCurrentCharacters();
+        keyColorsInput.value = JSON.stringify(perKeyColors.slice(0, characters.length));
+    }
+
+    function updateLetterColorsFormValue() {
+        const characters = getCurrentCharacters();
+        letterColorsInput.value = JSON.stringify(
+            perLetterColors.slice(0, characters.length)
+        );
+    }
+
+    function renderKeyColorControls() {
+        const characters = getCurrentCharacters();
+        keyColorSlots.innerHTML = "";
+
+        if (!characters.length) {
+            activeKeyLabel.textContent = "—";
+            selectedKeyEditor.hidden = true;
+            updateKeyColorsFormValue();
+            updateLetterColorsFormValue();
+            return;
+        }
+
+        selectedKeyEditor.hidden = false;
+        selectedKeyIndex = Math.min(selectedKeyIndex, characters.length - 1);
+        selectedLetterIndex = selectedKeyIndex;
+
+        characters.forEach(function (character, index) {
+            const slot = document.createElement("button");
+            slot.type = "button";
+            slot.className = "key-color-slot";
+            slot.classList.toggle("active", index === selectedKeyIndex);
+            slot.setAttribute("aria-label", "Customize " + character + ", key " + (index + 1));
+
+            const keycap = document.createElement("span");
+            keycap.className = "key-preview-letter";
+            keycap.textContent = character;
+            keycap.style.backgroundColor = perKeyColors[index] || DEFAULT_KEY_COLOR;
+            keycap.style.color = perLetterColors[index] || DEFAULT_LETTER_COLOR;
+
+            const caption = document.createElement("span");
+            caption.textContent = "Key " + (index + 1);
+
+            slot.appendChild(keycap);
+            slot.appendChild(caption);
+
+            slot.addEventListener("click", function () {
+                selectedKeyIndex = index;
+                selectedLetterIndex = index;
+                renderKeyColorControls();
+            });
+
+            keyColorSlots.appendChild(slot);
+        });
+
+        const keyHex = perKeyColors[selectedKeyIndex] || DEFAULT_KEY_COLOR;
+        const letterHex = perLetterColors[selectedKeyIndex] || DEFAULT_LETTER_COLOR;
+        activeKeyLabel.textContent = characters[selectedKeyIndex] + " · Key #" + (selectedKeyIndex + 1);
+        keyColor.value = keyHex;
+        keyColorHex.textContent = keyHex.toUpperCase();
+        letterColor.value = letterHex;
+        letterColorHex.textContent = letterHex.toUpperCase();
+        updateKeyColorsFormValue();
+        updateLetterColorsFormValue();
+    }
+
+    function setSelectedKeyColor(color) {
+        perKeyColors[selectedKeyIndex] = color.toLowerCase();
+        renderKeyColorControls();
+        updateClickerPreview();
+    }
+
+    function setSelectedLetterColor(color) {
+        perLetterColors[selectedKeyIndex] = color.toLowerCase();
+        renderKeyColorControls();
+        updateClickerPreview();
+    }
+
+    function buildKeyColorControls() {
+        keyColor.addEventListener("input", function () {
+            setSelectedKeyColor(keyColor.value);
+        });
+
+        applyAllKeyColorsButton.addEventListener("click", function () {
+            const color = perKeyColors[selectedKeyIndex] || DEFAULT_KEY_COLOR;
+            perKeyColors = Array(6).fill(color);
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+
+        resetKeyColorsButton.addEventListener("click", function () {
+            perKeyColors = Array(6).fill(DEFAULT_KEY_COLOR);
+            perLetterColors = Array(6).fill(DEFAULT_LETTER_COLOR);
+            selectedKeyIndex = 0;
+            selectedLetterIndex = 0;
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+
+        renderKeyColorControls();
+    }
+
+    function buildLetterColorControls() {
+        const COLOR_MIXES = {
+            rainbow: { keys: ["#ff5b5b", "#ffad42", "#ffe45e", "#54c878", "#45b9ed", "#a879ed"], letters: ["#ffffff", "#7b241c", "#654b00", "#124d2b", "#123d72", "#48206f"] },
+            ocean: { keys: ["#063b5c", "#087eaa", "#18b6b0", "#75d5cf", "#a8e6df", "#d5f4ed"], letters: ["#ffffff", "#ffffff", "#063b5c", "#063b5c", "#087eaa", "#087eaa"] },
+            sunset: { keys: ["#662d68", "#a13c75", "#e45b67", "#f58b5b", "#ffb66b", "#ffda9e"], letters: ["#ffffff", "#ffffff", "#ffffff", "#713047", "#713047", "#713047"] },
+            pastel: { keys: ["#f7b8c8", "#f8d4a6", "#fff0a8", "#bfe5cf", "#b9d9f5", "#d8c5f2"], letters: ["#713d56", "#73502f", "#6f6127", "#315b45", "#294d70", "#563f78"] },
+            candy: { keys: ["#ff5c9a", "#ff8bba", "#9b75ed", "#55c7e8", "#5bd6b0", "#ffcf55"], letters: ["#ffffff", "#7a1745", "#ffffff", "#124c63", "#145b47", "#684600"] },
+            christmas: { keys: ["#b5122b", "#0b6b45", "#f5f0df", "#b5122b", "#0b6b45", "#d6ad45"], letters: ["#ffffff", "#ffffff", "#9a1728", "#ffffff", "#ffffff", "#573d12"] },
+            neon: { keys: ["#ff2d95", "#a6ff00", "#00d9ff", "#9d4dff", "#ff6a00", "#00f0a8"], letters: ["#280d35", "#243000", "#002c3d", "#ffffff", "#3b1600", "#00382a"] },
+            monochrome: { keys: ["#111111", "#3b3b3b", "#666666", "#999999", "#cccccc", "#f5f5f5"], letters: ["#ffffff", "#ffffff", "#ffffff", "#171717", "#171717", "#171717"] },
+            berry: { keys: ["#64123d", "#a91d5d", "#d83f83", "#f08ab5", "#f6bfd2", "#39213d"], letters: ["#ffffff", "#ffffff", "#fff5fa", "#64213e", "#64213e", "#ffffff"] },
+            lavender: { keys: ["#5b477d", "#8870ad", "#b39bd5", "#d5c6ed", "#eee7fa", "#8e83bd"], letters: ["#ffffff", "#ffffff", "#302342", "#49375f", "#49375f", "#ffffff"] },
+            earth: { keys: ["#49352b", "#79543b", "#a8794e", "#c69b70", "#d9c5a4", "#52634b"], letters: ["#ffffff", "#ffffff", "#ffffff", "#38291f", "#38291f", "#ffffff"] },
+            tropical: { keys: ["#ff6b35", "#f7c548", "#65c466", "#16a6a1", "#3286c8", "#e84a8a"], letters: ["#ffffff", "#463000", "#173d20", "#ffffff", "#ffffff", "#ffffff"] },
+            mermaid: { keys: ["#176b78", "#36a6a6", "#8edbd1", "#b6a0dc", "#e4b6d4", "#f2d8ec"], letters: ["#ffffff", "#ffffff", "#17484d", "#3d2c58", "#56364d", "#56364d"] },
+            cherry: { keys: ["#f5c6d6", "#e98eae", "#d85b87", "#fff0f4", "#b7c9e8", "#8277a8"], letters: ["#6b3048", "#ffffff", "#ffffff", "#7a4057", "#34445e", "#ffffff"] },
+            galaxy: { keys: ["#17152f", "#3d286b", "#6847a8", "#9d65c9", "#e16caa", "#355f9e"], letters: ["#ffffff", "#ffffff", "#ffffff", "#ffffff", "#3b183b", "#ffffff"] },
+            gold: { keys: ["#171717", "#38312a", "#8b6a2f", "#c5a24e", "#e4cc83", "#f4e8c6"], letters: ["#ffffff", "#ffffff", "#ffffff", "#211a0d", "#211a0d", "#4a3818"] }
+        };
+
+        letterColor.addEventListener("input", function () {
+            setSelectedLetterColor(letterColor.value);
+        });
+
+        spectrumLettersButton.addEventListener("click", function () {
+            const characters = getCurrentCharacters();
+            if (!characters.length) return;
+            const mix = COLOR_MIXES[colorMixPreset.value] || COLOR_MIXES.rainbow;
+            characters.forEach(function (_, index) {
+                perKeyColors[index] = mix.keys[index % mix.keys.length];
+                perLetterColors[index] = mix.letters[index % mix.letters.length];
+            });
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+
+        applyAllLetterColorsButton.addEventListener("click", function () {
+            const color = perLetterColors[selectedKeyIndex] || DEFAULT_LETTER_COLOR;
+            perLetterColors = Array(6).fill(color);
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+    }
 
     function getSelectedAttachment() {
-
         const selected = document.querySelector(
             'input[name="attachment_type"]:checked'
         );
-
         return selected ? selected.value : "None";
     }
 
-
     function getSelectedBaseStyle() {
-
         const selected = document.querySelector(
             'input[name="base_style"]:checked'
         );
-
         return selected ? selected.value : "Smooth";
     }
 
-
-    // -------------------------------------
-    // ROUNDED 3D SHAPE
-    // -------------------------------------
-
     function createRoundedShape(width, depth, radius) {
-
         const shape = new THREE.Shape();
-
         const x = -width / 2;
         const y = -depth / 2;
 
         shape.moveTo(x + radius, y);
-
         shape.lineTo(x + width - radius, y);
-        shape.quadraticCurveTo(
-            x + width, y,
-            x + width, y + radius
-        );
-
+        shape.quadraticCurveTo(x + width, y, x + width, y + radius);
         shape.lineTo(x + width, y + depth - radius);
-        shape.quadraticCurveTo(
-            x + width, y + depth,
-            x + width - radius, y + depth
-        );
-
+        shape.quadraticCurveTo(x + width, y + depth, x + width - radius, y + depth);
         shape.lineTo(x + radius, y + depth);
-        shape.quadraticCurveTo(
-            x, y + depth,
-            x, y + depth - radius
-        );
-
+        shape.quadraticCurveTo(x, y + depth, x, y + depth - radius);
         shape.lineTo(x, y + radius);
-        shape.quadraticCurveTo(
-            x, y,
-            x + radius, y
-        );
+        shape.quadraticCurveTo(x, y, x + radius, y);
 
         return shape;
     }
 
-
     function createRoundedBox(width, depth, height, color, radius) {
-
         const shape = createRoundedShape(width, depth, radius);
-
         const geometry = new THREE.ExtrudeGeometry(shape, {
             depth: height,
             bevelEnabled: true,
@@ -1006,41 +1361,89 @@ document.addEventListener("DOMContentLoaded", function () {
             bevelThickness: 0.35,
             curveSegments: 12
         });
-
         geometry.computeVertexNormals();
 
         const material = new THREE.MeshStandardMaterial({
             color: color,
-            roughness: 0.38,
+            roughness: 0.42,
             metalness: 0.03
         });
 
         return new THREE.Mesh(geometry, material);
     }
 
+    // Tapered rounded keycap geometry oriented along Z (height) in this viewer's Z-up space.
+    function createTaperedKeycapGeometry() {
+        if (cachedKeycapGeometry) {
+            return cachedKeycapGeometry.clone();
+        }
 
-    // -------------------------------------
-    // RIBBED BASE
-    // -------------------------------------
+        const segments = 96;
+        const power = 7;
+        const profile = [
+            [16.8, 0.0],
+            [16.5, 0.8],
+            [15.9, 2.4],
+            [15.1, 4.4],
+            [14.3, 5.8],
+            [13.5, 6.6],
+            [12.7, 7.0],
+            [12.0, 7.2]
+        ];
+
+        const positions = [];
+        const indices = [];
+
+        profile.forEach(function ([size, z]) {
+            for (let k = 0; k < segments; k++) {
+                const angle = (k / segments) * Math.PI * 2;
+                const cosA = Math.cos(angle);
+                const sinA = Math.sin(angle);
+                const px = (size / 2) * Math.sign(cosA) * Math.pow(Math.abs(cosA), 2 / power);
+                const py = (size / 2) * Math.sign(sinA) * Math.pow(Math.abs(sinA), 2 / power);
+                positions.push(px, py, z);
+            }
+        });
+
+        for (let r = 0; r < profile.length - 1; r++) {
+            for (let k = 0; k < segments; k++) {
+                const a = r * segments + k;
+                const b = r * segments + ((k + 1) % segments);
+                const c = (r + 1) * segments + k;
+                const d = (r + 1) * segments + ((k + 1) % segments);
+                indices.push(a, b, c, b, d, c);
+            }
+        }
+
+        const topCenterIndex = positions.length / 3;
+        positions.push(0, 0, profile[profile.length - 1][1]);
+        const lastRingStart = (profile.length - 1) * segments;
+
+        for (let k = 0; k < segments; k++) {
+            indices.push(
+                lastRingStart + k,
+                lastRingStart + ((k + 1) % segments),
+                topCenterIndex
+            );
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geometry.setIndex(indices);
+        geometry.computeVertexNormals();
+
+        cachedKeycapGeometry = geometry;
+        return geometry.clone();
+    }
 
     function createRibbedBase(width, depth, height, color) {
-
         const group = new THREE.Group();
-
-        const body = createRoundedBox(
-            width,
-            depth,
-            height,
-            color,
-            3
-        );
-
+        const body = createRoundedBox(width, depth, height, color, 3);
         group.add(body);
-
 
         const ribMaterial = new THREE.MeshStandardMaterial({
             color: color,
-            roughness: 0.32,
+            roughness: 0.36,
             metalness: 0.03
         });
 
@@ -1048,391 +1451,284 @@ document.addEventListener("DOMContentLoaded", function () {
         const ribWidth = 0.65;
         const ribDepth = 0.75;
         const ribHeight = 3.1;
-
-        const ribCount = Math.max(
-            3,
-            Math.floor(width / ribSpacing)
-        );
-
+        const ribCount = Math.max(3, Math.floor(width / ribSpacing));
         const usableWidth = width - 5;
 
         for (let i = 0; i < ribCount; i++) {
-
-            const x = -usableWidth / 2 +
-                (usableWidth * i / (ribCount - 1));
-
+            const x = -usableWidth / 2 + (usableWidth * i / (ribCount - 1));
             [-1, 1].forEach(function (side) {
-
-                const rib = createRoundedBox(
-                    ribWidth,
-                    ribDepth,
-                    ribHeight,
-                    color,
-                    0.2
-                );
-
+                const rib = createRoundedBox(ribWidth, ribDepth, ribHeight, color, 0.2);
                 rib.material = ribMaterial;
-
-                rib.position.set(
-                    x,
-                    side * (depth / 2 - 0.15),
-                    0.55
-                );
-
+                rib.position.set(x, side * (depth / 2 - 0.15), 0.55);
                 group.add(rib);
-
             });
-
         }
 
         return group;
     }
 
-
-    // -------------------------------------
-    // CREATE LETTER TEXTURE
-    // -------------------------------------
-
     function createLetterTexture(character, color) {
-
         const canvas = document.createElement("canvas");
-
         canvas.width = 256;
         canvas.height = 256;
 
         const context = canvas.getContext("2d");
-
         context.clearRect(0, 0, 256, 256);
-
         context.fillStyle = color;
         context.textAlign = "center";
         context.textBaseline = "middle";
-
         context.font = "bold 145px Arial, sans-serif";
-
         context.fillText(character, 128, 132, 220);
 
         const texture = new THREE.CanvasTexture(canvas);
-
+        texture.encoding = THREE.sRGBEncoding;
         texture.needsUpdate = true;
-
         return texture;
     }
 
-
     function createLetterLabel(character, color, x, y, z) {
-
         const texture = createLetterTexture(character, color);
-
         const material = new THREE.MeshBasicMaterial({
             map: texture,
             transparent: true,
             side: THREE.DoubleSide,
             depthWrite: false
         });
-
-        const geometry = new THREE.PlaneGeometry(11, 11);
-
+        const geometry = new THREE.PlaneGeometry(10.5, 10.5);
         const label = new THREE.Mesh(geometry, material);
-
         label.position.set(x, y, z);
-
         return label;
     }
 
+    function createHeartShape(scale) {
+        const s = scale || 1;
+        const shape = new THREE.Shape();
 
-    // -------------------------------------
-    // CREATE DECORATIVE EMOJI CHARMS
-    // -------------------------------------
+        shape.moveTo(0, -2.4 * s);
+        shape.bezierCurveTo(-3.6 * s, 0.2 * s, -3.8 * s, 3.2 * s, -1.6 * s, 3.5 * s);
+        shape.bezierCurveTo(-0.5 * s, 3.6 * s, 0, 2.7 * s, 0, 2.1 * s);
+        shape.bezierCurveTo(0, 2.7 * s, 0.5 * s, 3.6 * s, 1.6 * s, 3.5 * s);
+        shape.bezierCurveTo(3.8 * s, 3.2 * s, 3.6 * s, 0.2 * s, 0, -2.4 * s);
 
-    function createCharm(x, y, z, emoji) {
-
-        const canvas = document.createElement("canvas");
-
-        canvas.width = 128;
-        canvas.height = 128;
-
-        const context = canvas.getContext("2d");
-
-        context.beginPath();
-        context.arc(64, 64, 57, 0, Math.PI * 2);
-
-        context.fillStyle = "#ffffff";
-        context.fill();
-
-        context.strokeStyle = "#d8cbdc";
-        context.lineWidth = 5;
-        context.stroke();
-
-        context.font = "72px Arial";
-        context.textAlign = "center";
-        context.textBaseline = "middle";
-        context.fillText(emoji, 64, 67);
-
-        const texture = new THREE.CanvasTexture(canvas);
-
-        const material = new THREE.MeshBasicMaterial({
-            map: texture,
-            transparent: true,
-            side: THREE.DoubleSide
-        });
-
-        const geometry = new THREE.PlaneGeometry(7, 7);
-
-        const charm = new THREE.Mesh(geometry, material);
-
-        charm.position.set(x, y, z);
-
-        return charm;
+        return shape;
     }
 
+    function createButterflyShape(scale) {
+        const s = scale || 1;
+        const shape = new THREE.Shape();
 
-    // -------------------------------------
-    // CREATE SUNFLOWER IMAGE CHARM
-    // -------------------------------------
+        shape.moveTo(0, 1.4 * s);
+        shape.bezierCurveTo(1.8 * s, 3.8 * s, 4.5 * s, 3.3 * s, 4.0 * s, 0.8 * s);
+        shape.bezierCurveTo(3.7 * s, -0.3 * s, 1.8 * s, -0.2 * s, 0.4 * s, -0.4 * s);
+        shape.bezierCurveTo(2.4 * s, -1.1 * s, 3.2 * s, -2.9 * s, 1.6 * s, -3.5 * s);
+        shape.bezierCurveTo(0.5 * s, -3.8 * s, 0.2 * s, -2.1 * s, 0, -1.5 * s);
+        shape.bezierCurveTo(-0.2 * s, -2.1 * s, -0.5 * s, -3.8 * s, -1.6 * s, -3.5 * s);
+        shape.bezierCurveTo(-3.2 * s, -2.9 * s, -2.4 * s, -1.1 * s, -0.4 * s, -0.4 * s);
+        shape.bezierCurveTo(-1.8 * s, -0.2 * s, -3.7 * s, -0.3 * s, -4.0 * s, 0.8 * s);
+        shape.bezierCurveTo(-4.5 * s, 3.3 * s, -1.8 * s, 3.8 * s, 0, 1.4 * s);
 
-    function createSunflowerCharm(x, y, z) {
+        return shape;
+    }
 
-        const canvas = document.createElement("canvas");
+    function create3DCharmMesh(charmName, x, y, z) {
+        const group = new THREE.Group();
+        const isHeart = charmName === "Hearts";
+        const shape = isHeart ? createHeartShape(1.15) : createButterflyShape(1.15);
+        const bodyColor = isHeart ? "#e84a7f" : "#9c6ade";
+        const accentColor = keyColor.value;
 
-        canvas.width = 256;
-        canvas.height = 256;
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+            depth: 1.6,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            steps: 1,
+            bevelSize: 0.25,
+            bevelThickness: 0.25,
+            curveSegments: 14
+        });
+        geometry.computeVertexNormals();
 
-        const context = canvas.getContext("2d");
-
-        const texture = new THREE.CanvasTexture(canvas);
-
-        texture.encoding = THREE.sRGBEncoding;
-
-        const material = new THREE.MeshBasicMaterial({
-            map: texture,
-            transparent: true,
-            side: THREE.DoubleSide,
-            depthWrite: false
+        const material = new THREE.MeshStandardMaterial({
+            color: bodyColor,
+            roughness: 0.35,
+            metalness: 0.05
         });
 
-        const charm = new THREE.Mesh(
-            new THREE.PlaneGeometry(8, 8),
-            material
+        const charmBody = new THREE.Mesh(geometry, material);
+        charmBody.castShadow = true;
+        charmBody.receiveShadow = true;
+        group.add(charmBody);
+
+        const detailMat = new THREE.MeshStandardMaterial({
+            color: accentColor,
+            roughness: 0.35,
+            metalness: 0.05
+        });
+
+        if (isHeart) {
+            const heartCore = new THREE.Mesh(
+                new THREE.SphereGeometry(0.95, 16, 12),
+                detailMat
+            );
+            heartCore.position.set(0, 0.6, 1.7);
+            heartCore.castShadow = true;
+            group.add(heartCore);
+        } else {
+            const thorax = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.42, 0.42, 2.4, 14),
+                detailMat
+            );
+            thorax.position.set(0, -0.2, 1.7);
+            thorax.castShadow = true;
+            group.add(thorax);
+
+            const head = new THREE.Mesh(
+                new THREE.SphereGeometry(0.55, 14, 12),
+                detailMat
+            );
+            head.position.set(0, 1.15, 1.7);
+            head.castShadow = true;
+            group.add(head);
+        }
+
+        const jumpRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.9, 0.24, 10, 20),
+            createMetalMaterial()
         );
+        jumpRing.position.set(0, 4.4, 0.9);
+        jumpRing.castShadow = true;
+        group.add(jumpRing);
 
-        charm.position.set(x, y, z);
+        group.position.set(x, y, z);
+        return group;
+    }
 
-        const image = new Image();
+    function loadFlowerClickerModel() {
+        if (flowerClickerGeometry || flowerClickerLoading) {
+            return;
+        }
 
-        image.onload = function () {
+        flowerClickerLoading = true;
+        const loader = new THREE.STLLoader();
 
-            canvas.width = image.naturalWidth;
-            canvas.height = image.naturalHeight;
+        loader.load(
+            "{{ url_for('static', filename='models/obj_3_bottomforkeychain.stl') }}",
+            function (geometry) {
+                geometry.computeBoundingBox();
+                const center = new THREE.Vector3();
+                geometry.boundingBox.getCenter(center);
+                geometry.translate(-center.x, -center.y, -center.z);
+                geometry.computeVertexNormals();
 
-            context.clearRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
+                flowerClickerGeometry = geometry;
+                flowerClickerLoading = false;
 
-            context.drawImage(
-                image,
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            const imageData = context.getImageData(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            const pixels = imageData.data;
-
-            let minX = canvas.width;
-            let minY = canvas.height;
-            let maxX = 0;
-            let maxY = 0;
-
-            for (let py = 0; py < canvas.height; py++) {
-
-                for (let px = 0; px < canvas.width; px++) {
-
-                    const index =
-                        (py * canvas.width + px) * 4;
-
-                    const r = pixels[index];
-                    const g = pixels[index + 1];
-                    const b = pixels[index + 2];
-
-                    const brightness = (r + g + b) / 3;
-
-                    const colorDifference =
-                        Math.max(r, g, b) -
-                        Math.min(r, g, b);
-
-                    if (
-                        brightness > 210 &&
-                        colorDifference < 35
-                    ) {
-
-                        pixels[index + 3] = 0;
-
-                    } else {
-
-                        if (pixels[index + 3] > 10) {
-
-                            minX = Math.min(minX, px);
-                            minY = Math.min(minY, py);
-
-                            maxX = Math.max(maxX, px);
-                            maxY = Math.max(maxY, py);
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-            context.putImageData(imageData, 0, 0);
-
-            if (maxX > minX && maxY > minY) {
-
-                const croppedCanvas =
-                    document.createElement("canvas");
-
-                croppedCanvas.width = maxX - minX + 1;
-                croppedCanvas.height = maxY - minY + 1;
-
-                const croppedContext =
-                    croppedCanvas.getContext("2d");
-
-                croppedContext.drawImage(
-                    canvas,
-                    minX,
-                    minY,
-                    croppedCanvas.width,
-                    croppedCanvas.height,
-                    0,
-                    0,
-                    croppedCanvas.width,
-                    croppedCanvas.height
+                const flowerSelected = Array.from(charmOptions).some(
+                    checkbox => checkbox.value === "Flower Clickers" && checkbox.checked
                 );
 
-                texture.image = croppedCanvas;
-
-                const aspectRatio =
-                    croppedCanvas.width / croppedCanvas.height;
-
-                charm.geometry.dispose();
-
-                if (aspectRatio >= 1) {
-
-                    charm.geometry = new THREE.PlaneGeometry(
-                        8,
-                        8 / aspectRatio
-                    );
-
-                } else {
-
-                    charm.geometry = new THREE.PlaneGeometry(
-                        8 * aspectRatio,
-                        8
-                    );
-
+                if (threeReady && flowerSelected) {
+                    updateClickerPreview();
                 }
-
-            } else {
-
-                texture.image = canvas;
-
+            },
+            undefined,
+            function (error) {
+                flowerClickerLoading = false;
+                console.warn(
+                    "Flower Clicker STL not found at static/models/obj_3_bottomforkeychain.stl; using procedural 3D flower charm.",
+                    error
+                );
             }
-
-            texture.needsUpdate = true;
-
-        };
-
-
-        image.onerror = function () {
-
-            console.error(
-                "Could not load sunflower.png. Check static/images/sunflower.png"
-            );
-
-        };
-
-        image.src = "{{ url_for('static', filename='images/sunflower.png') }}";
-
-        return charm;
+        );
     }
 
+    function createFlowerClickerCharm(x, y, z) {
+        const group = new THREE.Group();
+        const flowerMat = new THREE.MeshStandardMaterial({
+            color: keyColor.value,
+            roughness: 0.38,
+            metalness: 0.03
+        });
 
-    // -------------------------------------
-    // CREATE METAL MATERIAL
-    // -------------------------------------
+        if (flowerClickerGeometry) {
+            const geometry = flowerClickerGeometry.clone();
+            const charm = new THREE.Mesh(geometry, flowerMat);
+            charm.scale.setScalar(0.16);
+            charm.castShadow = true;
+            charm.receiveShadow = true;
+            group.add(charm);
+        } else {
+            loadFlowerClickerModel();
+
+            for (let i = 0; i < 6; i++) {
+                const angle = (i / 6) * Math.PI * 2;
+                const petal = new THREE.Mesh(
+                    new THREE.SphereGeometry(1.6, 14, 12),
+                    flowerMat
+                );
+                petal.scale.set(1.25, 0.85, 0.65);
+                petal.position.set(
+                    Math.cos(angle) * 2.1,
+                    Math.sin(angle) * 2.1,
+                    0.8
+                );
+                petal.castShadow = true;
+                group.add(petal);
+            }
+
+            const centerMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.25, 1.35, 1.4, 20),
+                new THREE.MeshStandardMaterial({
+                    color: baseColor.value,
+                    roughness: 0.35,
+                    metalness: 0.03
+                })
+            );
+            centerMesh.rotation.x = Math.PI / 2;
+            centerMesh.position.set(0, 0, 1.0);
+            centerMesh.castShadow = true;
+            group.add(centerMesh);
+        }
+
+        const jumpRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.9, 0.24, 10, 20),
+            createMetalMaterial()
+        );
+        jumpRing.position.set(0, 4.2, 0.8);
+        jumpRing.castShadow = true;
+        group.add(jumpRing);
+
+        group.position.set(x, y, z);
+        return group;
+    }
 
     function createMetalMaterial() {
-
         return new THREE.MeshStandardMaterial({
-            color: "#b8b8b8",
-            metalness: 0.88,
-            roughness: 0.2
+            color: "#d4d7dc",
+            metalness: 0.82,
+            roughness: 0.24
         });
     }
 
-
-    // -------------------------------------
-    // CREATE KEYCHAIN RING
-    // -------------------------------------
-
     function createKeychainAttachment(baseWidth, baseHeight) {
-
         const ringX = -baseWidth / 2 - 8;
         const ringZ = baseHeight + 1;
 
-        const ringGeometry = new THREE.TorusGeometry(
-            5,
-            1,
-            12,
-            40
-        );
-
         const ring = new THREE.Mesh(
-            ringGeometry,
+            new THREE.TorusGeometry(5, 1, 12, 40),
             createMetalMaterial()
         );
-
-        ring.position.set(
-            ringX,
-            0,
-            ringZ
-        );
-
+        ring.position.set(ringX, 0, ringZ);
+        ring.castShadow = true;
         clickerGroup.add(ring);
 
-
-        const connectorGeometry = new THREE.CylinderGeometry(
-            1.1,
-            1.1,
-            5,
-            16
-        );
-
         const connector = new THREE.Mesh(
-            connectorGeometry,
+            new THREE.CylinderGeometry(1.1, 1.1, 5, 16),
             createMetalMaterial()
         );
-
         connector.rotation.x = Math.PI / 2;
-
-        connector.position.set(
-            ringX + 5,
-            0,
-            ringZ - 3
-        );
-
+        connector.position.set(ringX + 5, 0, ringZ - 3);
+        connector.castShadow = true;
         clickerGroup.add(connector);
 
         return {
@@ -1442,46 +1738,26 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-
-    // -------------------------------------
-    // CREATE LONG CLOSED OVAL WRISTLET CHAIN
-    // -------------------------------------
-
     function createChainAttachment(baseWidth, baseHeight) {
-
         const startX = -baseWidth / 2 - 1;
-
         const radiusX = 20;
         const radiusY = 14;
-
         const centerX = startX - radiusX;
         const centerY = 0;
-
         const chainZ = baseHeight + 3;
-
 
         const connector = new THREE.Mesh(
             new THREE.TorusGeometry(1.8, 0.55, 12, 24),
             createMetalMaterial()
         );
-
-        connector.position.set(
-            startX,
-            centerY,
-            chainZ
-        );
-
+        connector.position.set(startX, centerY, chainZ);
+        connector.castShadow = true;
         clickerGroup.add(connector);
 
-
         const points = [];
-
         const segments = 80;
-
         for (let i = 0; i < segments; i++) {
-
             const angle = (i / segments) * Math.PI * 2;
-
             points.push(
                 new THREE.Vector3(
                     centerX + Math.cos(angle) * radiusX,
@@ -1491,56 +1767,28 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         }
 
-        const curve = new THREE.CatmullRomCurve3(
-            points,
-            true
-        );
-
+        const curve = new THREE.CatmullRomCurve3(points, true);
 
         const core = new THREE.Mesh(
-            new THREE.TubeGeometry(curve, 160, 0.22, 8, true),
+            new THREE.TubeGeometry(curve, 160, 0.25, 8, true),
             createMetalMaterial()
         );
-
         clickerGroup.add(core);
 
-
-        const linkCount = 40;
-
-        for (let i = 0; i < linkCount; i++) {
-
-            const t = i / linkCount;
-
-            const position = curve.getPointAt(t);
-            const tangent = curve.getTangentAt(t).normalize();
-
-            const link = new THREE.Mesh(
-                new THREE.TorusGeometry(1.15, 0.4, 10, 20),
-                createMetalMaterial()
-            );
-
-            link.position.copy(position);
-
-            if (i % 2 === 0) {
-
-                link.quaternion.setFromUnitVectors(
-                    new THREE.Vector3(0, 0, 1),
-                    tangent
-                );
-
-            } else {
-
-                link.rotation.set(
-                    Math.PI / 2,
-                    0,
-                    Math.atan2(tangent.y, tangent.x)
-                );
-
-            }
-
-            clickerGroup.add(link);
-        }
-
+        const beadPoints = curve.getSpacedPoints(Math.max(24, Math.round(curve.getLength() / 2.2)));
+        const beadMesh = new THREE.InstancedMesh(
+            new THREE.SphereGeometry(0.95, 14, 12),
+            createMetalMaterial(),
+            beadPoints.length
+        );
+        const transform = new THREE.Matrix4();
+        beadPoints.forEach(function (pt, idx) {
+            transform.makeTranslation(pt.x, pt.y, pt.z);
+            beadMesh.setMatrixAt(idx, transform);
+        });
+        beadMesh.instanceMatrix.needsUpdate = true;
+        beadMesh.castShadow = true;
+        clickerGroup.add(beadMesh);
 
         return {
             x: centerX,
@@ -1550,192 +1798,92 @@ document.addEventListener("DOMContentLoaded", function () {
             radiusY: radiusY,
             isWristlet: true
         };
-
     }
 
-
-    // -------------------------------------
-    // ADD SELECTED CHARMS
-    // -------------------------------------
-
     function addSelectedCharms(attachmentPosition) {
-
         const selectedCharms = [];
-
         charmOptions.forEach(function (checkbox) {
-
             if (checkbox.checked) {
                 selectedCharms.push(checkbox.value);
             }
-
         });
 
-
         selectedCharms.forEach(function (charmName, index) {
-
-            let emoji = "🌸";
-
-            if (charmName === "Sunflower") {
-                emoji = "🌻";
-            }
-
-            if (charmName === "Butterflies") {
-                emoji = "🦋";
-            }
-
-            if (charmName === "Hearts") {
-                emoji = "❤️";
-            }
-
-
             let charmX;
             let charmY;
             let charmZ;
 
-
             if (attachmentPosition.isWristlet) {
-
                 const angle =
                     (-Math.PI / 2) +
                     (index * (Math.PI * 2 / selectedCharms.length));
+                const charmRadiusX = attachmentPosition.radiusX + 3.5;
+                const charmRadiusY = attachmentPosition.radiusY + 3.5;
 
-                const charmRadiusX = attachmentPosition.radiusX + 3;
-                const charmRadiusY = attachmentPosition.radiusY + 3;
-
-                charmX =
-                    attachmentPosition.x +
-                    Math.cos(angle) * charmRadiusX;
-
-                charmY =
-                    attachmentPosition.y +
-                    Math.sin(angle) * charmRadiusY;
-
+                charmX = attachmentPosition.x + Math.cos(angle) * charmRadiusX;
+                charmY = attachmentPosition.y + Math.sin(angle) * charmRadiusY;
                 charmZ = attachmentPosition.z + 1;
-
             } else {
-
                 const offsets = [
                     { x: 6, y: -3, z: -2 },
                     { x: 8, y: 3, z: -5 },
                     { x: -2, y: 6, z: -7 }
                 ];
-
                 const offset = offsets[index % offsets.length];
-
                 charmX = attachmentPosition.x + offset.x;
                 charmY = attachmentPosition.y + offset.y;
                 charmZ = attachmentPosition.z + offset.z;
-
             }
 
+            const charm = charmName === "Flower Clickers"
+                ? createFlowerClickerCharm(charmX, charmY, charmZ)
+                : create3DCharmMesh(charmName, charmX, charmY, charmZ);
 
-            let charm;
-
-            if (charmName === "Sunflower") {
-
-                charm = createSunflowerCharm(
-                    charmX,
-                    charmY,
-                    charmZ
-                );
-
-            } else {
-
-                charm = createCharm(
-                    charmX,
-                    charmY,
-                    charmZ,
-                    emoji
-                );
-
+            if (charm) {
+                clickerGroup.add(charm);
             }
-
-            clickerGroup.add(charm);
-
         });
-
     }
 
-
-    // -------------------------------------
-    // AUTOMATIC MODEL FRAMING
-    // -------------------------------------
-
-    const defaultViewDirection = new THREE.Vector3(
-        55,
-        -75,
-        65
-    ).normalize();
-
+    const defaultViewDirection = new THREE.Vector3(55, -75, 65).normalize();
 
     function fitClickerInView() {
-
         if (!camera || !controls || !clickerGroup) return;
 
         clickerGroup.updateMatrixWorld(true);
-
-        // Include every object in the model:
-        // clicker, chain, keychain and decorative charms.
         const box = new THREE.Box3().setFromObject(clickerGroup);
-
         if (box.isEmpty()) return;
 
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
-
         const radius = Math.max(size.length() / 2, 10);
 
         const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-
         const horizontalFov = 2 * Math.atan(
             Math.tan(verticalFov / 2) * camera.aspect
         );
+        const limitingFov = Math.min(verticalFov, horizontalFov);
+        const distance = (radius / Math.sin(limitingFov / 2)) * 1.25;
 
-        const limitingFov = Math.min(
-            verticalFov,
-            horizontalFov
-        );
-
-        // Extra margin around the entire design.
-        const distance = (
-            radius / Math.sin(limitingFov / 2)
-        ) * 1.25;
-
-        // Allow enough zoom range for large designs.
         controls.minDistance = Math.max(5, radius * 0.35);
         controls.maxDistance = Math.max(500, distance * 3);
-
-        // Recenter on the complete model.
         controls.target.copy(center);
-
-        // Return to the default viewing angle at the fitted distance.
         camera.position.copy(center).add(
             defaultViewDirection.clone().multiplyScalar(distance)
         );
-
         controls.update();
-
     }
 
-
-    // -------------------------------------
-    // INITIALIZE THREE.JS
-    // -------------------------------------
-
     function initialize3D() {
-
-        if (!window.THREE || !THREE.OrbitControls) {
-
+        if (!window.THREE || !THREE.OrbitControls || !THREE.STLLoader) {
             viewer.innerHTML =
                 '<div class="viewer-error">' +
                 "{{ 'The 3D preview could not load. Please refresh the page.' if lang == 'en' else 'No se pudo cargar la vista previa 3D. Actualiza la página.' }}" +
                 '</div>';
-
             return;
         }
 
         scene = new THREE.Scene();
-
         scene.background = new THREE.Color("#f8f4fb");
 
         camera = new THREE.PerspectiveCamera(
@@ -1744,556 +1892,273 @@ document.addEventListener("DOMContentLoaded", function () {
             0.1,
             1000
         );
-
-        // Z is the vertical axis used by the clicker model.
         camera.up.set(0, 0, 1);
         camera.position.set(55, -75, 65);
-
 
         renderer = new THREE.WebGLRenderer({
             antialias: true,
             alpha: false
         });
-
-        renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio, 2)
-        );
-
-        renderer.setSize(
-            viewer.clientWidth,
-            viewer.clientHeight
-        );
-
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(viewer.clientWidth, viewer.clientHeight);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
         renderer.outputEncoding = THREE.sRGBEncoding;
 
         viewer.innerHTML = "";
         viewer.appendChild(renderer.domElement);
 
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cfd9, 0.7));
 
-        const ambientLight = new THREE.AmbientLight(
-            0xffffff,
-            0.8
-        );
-
-        scene.add(ambientLight);
-
-
-        const mainLight = new THREE.DirectionalLight(
-            0xffffff,
-            1.0
-        );
-
+        const mainLight = new THREE.DirectionalLight(0xffffff, 0.95);
         mainLight.position.set(35, -40, 80);
-
         mainLight.castShadow = true;
         mainLight.shadow.mapSize.width = 1024;
         mainLight.shadow.mapSize.height = 1024;
         mainLight.shadow.camera.near = 1;
         mainLight.shadow.camera.far = 250;
-
         scene.add(mainLight);
 
-
-        const fillLight = new THREE.DirectionalLight(
-            0xffffff,
-            0.45
-        );
-
+        const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
         fillLight.position.set(-40, 35, 45);
-
         scene.add(fillLight);
 
-
-        const groundGeometry = new THREE.PlaneGeometry(
-            300,
-            300
-        );
-
-        const groundMaterial = new THREE.MeshStandardMaterial({
-            color: "#f8f4fb",
-            roughness: 1
-        });
-
         const ground = new THREE.Mesh(
-            groundGeometry,
-            groundMaterial
+            new THREE.PlaneGeometry(300, 300),
+            new THREE.MeshStandardMaterial({
+                color: "#f8f4fb",
+                roughness: 1
+            })
         );
-
         ground.position.z = -1;
         ground.receiveShadow = true;
-
         scene.add(ground);
 
-
-        // -------------------------------------
-        // ORBIT CONTROLS
-        // -------------------------------------
-
-        controls = new THREE.OrbitControls(
-            camera,
-            renderer.domElement
-        );
-
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.07;
-
         controls.enablePan = false;
-
         controls.enableRotate = true;
         controls.enableZoom = true;
-
-        // Allow rotation above and below the model.
         controls.minPolarAngle = 0.05;
         controls.maxPolarAngle = Math.PI - 0.05;
-
-        // These are updated automatically for each design.
         controls.minDistance = 10;
         controls.maxDistance = 500;
-
         controls.target.set(0, 0, 4);
-
-        // Keep automatic rotation disabled.
         controls.autoRotate = false;
 
-
-        // -------------------------------------
-        // VIEWER ZOOM AND RESET CONTROLS
-        // -------------------------------------
-
         function zoomCamera(factor) {
-
             if (!camera || !controls) return;
-
             const direction = new THREE.Vector3().subVectors(
                 camera.position,
                 controls.target
             );
-
             const currentDistance = direction.length();
-
             const nextDistance = THREE.MathUtils.clamp(
                 currentDistance * factor,
                 controls.minDistance,
                 controls.maxDistance
             );
-
             direction.setLength(nextDistance);
-
             camera.position.copy(controls.target).add(direction);
-
             controls.update();
-
         }
-
 
         document.getElementById("zoom-in").addEventListener("click", function () {
             zoomCamera(0.85);
         });
 
-
         document.getElementById("zoom-out").addEventListener("click", function () {
             zoomCamera(1.18);
         });
-
 
         document.getElementById("reset-view").addEventListener("click", function () {
             fitClickerInView();
         });
 
-
         clickerGroup = new THREE.Group();
-
         scene.add(clickerGroup);
 
-
         function animate() {
-
             requestAnimationFrame(animate);
-
             controls.update();
-
             renderer.render(scene, camera);
-
         }
-
         animate();
 
-
-        // -------------------------------------
-        // RESPONSIVE VIEWER
-        // -------------------------------------
-
         window.addEventListener("resize", function () {
-
             if (!renderer || !camera) return;
-
             const width = viewer.clientWidth;
             const height = viewer.clientHeight;
-
             camera.aspect = width / height;
             camera.updateProjectionMatrix();
-
             renderer.setSize(width, height);
-
-            // Refit the complete model when the viewer changes size.
             fitClickerInView();
-
         });
 
-
         threeReady = true;
-
         updateClickerPreview();
-
     }
 
-
-    // -------------------------------------
-    // BUILD THE CLICKER MODEL
-    // -------------------------------------
-
     function updateClickerPreview() {
-
         if (!threeReady) return;
 
         while (clickerGroup.children.length > 0) {
-
             const object = clickerGroup.children[0];
-
             clickerGroup.remove(object);
 
             object.traverse(function (child) {
-
                 if (child.geometry) {
                     child.geometry.dispose();
                 }
-
                 if (child.material) {
-
                     if (Array.isArray(child.material)) {
-
                         child.material.forEach(function (material) {
-
-                            if (material.map) {
-                                material.map.dispose();
-                            }
-
+                            if (material.map) material.map.dispose();
                             material.dispose();
-
                         });
-
                     } else {
-
-                        if (child.material.map) {
-                            child.material.map.dispose();
-                        }
-
+                        if (child.material.map) child.material.map.dispose();
                         child.material.dispose();
-
                     }
-
                 }
-
             });
-
         }
 
-
-        const characters = getCharacters(
-            lettersInput.value
-        );
-
-
+        const characters = getCharacters(lettersInput.value);
         if (characters.length === 0) {
             characters.push(" ");
         }
 
-
         const baseHex = baseColor.value;
         const keyHex = keyColor.value;
-        const letterHex = letterColor.value;
-
-
         const spacing = 19;
-
-        const baseWidth =
-            (characters.length - 1) * spacing + 24;
-
+        const baseWidth = (characters.length - 1) * spacing + 24;
         const baseDepth = 18;
         const baseHeight = 5;
 
-
-        // BASE STYLE
-
-        const baseStyle = getSelectedBaseStyle();
-
-        let base;
-
-        if (baseStyle === "Ribbed") {
-
-            base = createRibbedBase(
-                baseWidth,
-                baseDepth,
-                baseHeight,
-                baseHex
-            );
-
-        } else {
-
-            base = createRoundedBox(
-                baseWidth,
-                baseDepth,
-                baseHeight,
-                baseHex,
-                3
-            );
-
-        }
-
+        const base = getSelectedBaseStyle() === "Ribbed"
+            ? createRibbedBase(baseWidth, baseDepth, baseHeight, baseHex)
+            : createRoundedBox(baseWidth, baseDepth, baseHeight, baseHex, 3);
         clickerGroup.add(base);
 
-
-        // KEYCAPS
+        const switchMat = new THREE.MeshStandardMaterial({
+            color: "#3a3226",
+            roughness: 0.5,
+            metalness: 0.05
+        });
 
         characters.forEach(function (character, index) {
+            const x = (index - (characters.length - 1) / 2) * spacing;
+            const capMat = new THREE.MeshStandardMaterial({
+                color: perKeyColors[index] || keyHex,
+                roughness: 0.38,
+                metalness: 0.03
+            });
 
-            const x =
-                (index - (characters.length - 1) / 2) * spacing;
-
-
-            const lowerKey = createRoundedBox(
-                17.5,
-                17,
-                2.5,
-                keyHex,
-                1.8
+            const switchBase = new THREE.Mesh(
+                new THREE.ExtrudeGeometry(createRoundedShape(14.5, 14.5, 2), {
+                    depth: 1.2,
+                    bevelEnabled: false,
+                    curveSegments: 10
+                }),
+                switchMat
             );
+            switchBase.position.set(x, 0, baseHeight);
+            switchBase.castShadow = true;
+            clickerGroup.add(switchBase);
 
-            lowerKey.position.set(
-                x,
-                0,
-                baseHeight
+            const keycap = new THREE.Mesh(
+                createTaperedKeycapGeometry(),
+                capMat
             );
-
-            clickerGroup.add(lowerKey);
-
-
-            const upperKey = createRoundedBox(
-                12,
-                12,
-                7.5,
-                keyHex,
-                1.5
-            );
-
-            upperKey.position.set(
-                x,
-                0,
-                baseHeight + 2.5
-            );
-
-            clickerGroup.add(upperKey);
-
+            keycap.position.set(x, 0, baseHeight + 1.0);
+            keycap.castShadow = true;
+            keycap.receiveShadow = true;
+            clickerGroup.add(keycap);
 
             const label = createLetterLabel(
                 character,
-                letterHex,
+                perLetterColors[index] || letterColor.value || DEFAULT_LETTER_COLOR,
                 x,
                 0,
-                baseHeight + 2.5 + 7.5 + 0.5
+                baseHeight + 1.0 + 7.2 + 0.05
             );
-
             clickerGroup.add(label);
-
         });
 
-
-        // ATTACHMENT
-
         const attachmentType = getSelectedAttachment();
-
         let attachmentPosition = null;
 
-
         if (attachmentType === "Keychain") {
-
-            attachmentPosition = createKeychainAttachment(
-                baseWidth,
-                baseHeight
-            );
-
+            attachmentPosition = createKeychainAttachment(baseWidth, baseHeight);
         } else if (attachmentType === "Chain") {
-
-            attachmentPosition = createChainAttachment(
-                baseWidth,
-                baseHeight
-            );
-
+            attachmentPosition = createChainAttachment(baseWidth, baseHeight);
         }
-
-
-        // DECORATIVE CHARMS
 
         if (attachmentPosition) {
-
             addSelectedCharms(attachmentPosition);
-
         }
 
-
-        // Automatically fit the complete model, including attachments.
         fitClickerInView();
-
     }
 
-
-    // -------------------------------------
-    // UPDATE ATTACHMENT OPTIONS
-    // -------------------------------------
-
     function updateAttachmentOptions() {
-
-        const attachmentSelected =
-            getSelectedAttachment() !== "None";
-
-
+        const attachmentSelected = getSelectedAttachment() !== "None";
         charmOptions.forEach(function (checkbox) {
-
             checkbox.disabled = !attachmentSelected;
-
             if (!attachmentSelected) {
                 checkbox.checked = false;
             }
-
         });
-
         updateClickerPreview();
-
     }
 
-
-    // -------------------------------------
-    // LETTER INPUT
-    // -------------------------------------
-
     lettersInput.addEventListener("input", function () {
-
-        const limitedValue = limitCharacters(
-            lettersInput.value
-        );
-
+        const limitedValue = limitCharacters(lettersInput.value);
         if (lettersInput.value !== limitedValue) {
             lettersInput.value = limitedValue;
         }
-
+        renderKeyColorControls();
         updateClickerPreview();
-
     });
 
-
-    // -------------------------------------
-    // SYMBOL BUTTONS
-    // -------------------------------------
-
     symbolGrid.addEventListener("click", function (event) {
-
         const button = event.target.closest(".symbol-button");
-
         if (!button) return;
 
         const symbol = button.dataset.symbol;
-
-        const currentCharacters = getCharacters(
-            lettersInput.value
-        );
+        const currentCharacters = getCharacters(lettersInput.value);
 
         if (currentCharacters.length >= 6) {
-
             alert(
                 "{{ 'Your clicker can have a maximum of 6 keys.' if lang == 'en' else 'Tu clicker puede tener un máximo de 6 teclas.' }}"
             );
-
             return;
         }
 
         lettersInput.value += symbol;
-
         lettersInput.focus();
-
+        renderKeyColorControls();
         updateClickerPreview();
-
     });
 
-
-    // -------------------------------------
-    // COLOR PICKERS
-    // -------------------------------------
-
-    baseColor.addEventListener(
-        "input",
-        updateClickerPreview
-    );
-
-    keyColor.addEventListener(
-        "input",
-        updateClickerPreview
-    );
-
-    letterColor.addEventListener(
-        "input",
-        updateClickerPreview
-    );
-
-
-    // -------------------------------------
-    // BASE STYLE LISTENERS
-    // -------------------------------------
+    baseColor.addEventListener("input", updateClickerPreview);
 
     baseStyleOptions.forEach(function (option) {
-
-        option.addEventListener(
-            "change",
-            updateClickerPreview
-        );
-
+        option.addEventListener("change", updateClickerPreview);
     });
-
-
-    // -------------------------------------
-    // ATTACHMENT LISTENERS
-    // -------------------------------------
 
     attachmentOptions.forEach(function (option) {
-
-        option.addEventListener(
-            "change",
-            updateAttachmentOptions
-        );
-
+        option.addEventListener("change", updateAttachmentOptions);
     });
-
-
-    // -------------------------------------
-    // CHARM LISTENERS
-    // -------------------------------------
 
     charmOptions.forEach(function (checkbox) {
-
-        checkbox.addEventListener(
-            "change",
-            updateClickerPreview
-        );
-
+        checkbox.addEventListener("change", updateClickerPreview);
     });
 
-
-    // -------------------------------------
-    // START
-    // -------------------------------------
-
+    buildKeyColorControls();
+    buildLetterColorControls();
     initialize3D();
 
 });
