@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
@@ -458,7 +459,7 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             padding: 10px 12px;
             margin-top: 8px;
             border: 1px solid #e9e1ec;
@@ -467,7 +468,7 @@
         }
         .key-color-picker-row label,
         .letter-color-picker-row label {
-            flex: 1 1 110px;
+            flex: 1 1 95px;
             margin: 0;
             font-size: 13px;
             font-weight: 750;
@@ -486,13 +487,14 @@
         }
         .key-color-hex,
         .letter-color-hex {
-            min-width: 66px;
+            min-width: 64px;
             text-align: left;
             font: 700 11px ui-monospace, monospace;
             color: #665b69;
         }
-        .inline-apply-btn {
-            padding: 8px 11px;
+        .inline-apply-btn,
+        .inline-clear-btn {
+            padding: 8px 10px;
             border: 1px solid #e5d9e5;
             border-radius: 9px;
             background: #fdf9fc;
@@ -503,9 +505,14 @@
             white-space: nowrap;
             transition: background 0.15s, border-color 0.15s;
         }
-        .inline-apply-btn:hover {
+        .inline-apply-btn:hover,
+        .inline-clear-btn:hover {
             background: #fbf1f8;
             border-color: #c58bb2;
+        }
+        .inline-clear-btn {
+            background: #fff;
+            color: #7a5c6c;
         }
 
         /* Color mix preset section */
@@ -640,8 +647,9 @@
                 flex-direction: column;
                 gap: 3px;
             }
-            .inline-apply-btn {
-                width: 100%;
+            .inline-apply-btn,
+            .inline-clear-btn {
+                flex: 1 1 110px;
             }
         }
     </style>
@@ -871,7 +879,7 @@
                             {{ '3. Customize Your Letters & Keys' if lang == 'en' else '3. Personaliza Tus Letras y Teclas' }}
                         </label>
                         <p class="section-help">
-                            {{ 'Tap any key below to customize its keycap and letter colors, or try a pre-made Color Mix.' if lang == 'en' else 'Toca cualquier tecla para cambiar el color de la tecla y de su letra, o prueba una Mezcla de Colores.' }}
+                            {{ 'Tap any letter below to open its color menu, or try a pre-made Color Mix.' if lang == 'en' else 'Toca cualquier letra para abrir su menú de color, o prueba una Mezcla de Colores.' }}
                         </p>
 
                         <div class="key-color-slots" id="key-color-slots" aria-label="Click a letter to customize its key"></div>
@@ -879,7 +887,7 @@
                         <div id="selected-key-editor" class="selected-key-editor">
                             <div class="selected-key-heading">
                                 <strong id="active-key-label">H · Key #1</strong>
-                                <span>{{ 'Customize this key' if lang == 'en' else 'Personaliza esta tecla' }}</span>
+                                <span>{{ 'Color menu for selected letter' if lang == 'en' else 'Menú de color de la letra seleccionada' }}</span>
                             </div>
 
                             <div class="key-color-picker-row">
@@ -892,7 +900,10 @@
                                 >
                                 <span class="key-color-hex" id="key-color-hex">#FF0000</span>
                                 <button type="button" class="inline-apply-btn" id="apply-all-key-colors-btn">
-                                    {{ 'Apply to All Keys' if lang == 'en' else 'Aplicar a Todas las Teclas' }}
+                                    {{ 'Add to all' if lang == 'en' else 'Agregar a todas' }}
+                                </button>
+                                <button type="button" class="inline-clear-btn" id="clear-all-key-colors-btn">
+                                    {{ 'Clear all' if lang == 'en' else 'Limpiar todas' }}
                                 </button>
                             </div>
 
@@ -906,7 +917,10 @@
                                 >
                                 <span class="letter-color-hex" id="letter-color-hex">#222222</span>
                                 <button type="button" class="inline-apply-btn" id="apply-all-letter-colors-btn">
-                                    {{ 'Apply to All Letters' if lang == 'en' else 'Aplicar a Todas las Letras' }}
+                                    {{ 'Add to all' if lang == 'en' else 'Agregar a todas' }}
+                                </button>
+                                <button type="button" class="inline-clear-btn" id="clear-all-letter-colors-btn">
+                                    {{ 'Clear all' if lang == 'en' else 'Limpiar todas' }}
                                 </button>
                             </div>
 
@@ -1172,11 +1186,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const keyColorsInput = document.getElementById("key_colors");
     const resetKeyColorsButton = document.getElementById("reset-key-colors-btn");
     const applyAllKeyColorsButton = document.getElementById("apply-all-key-colors-btn");
+    const clearAllKeyColorsButton = document.getElementById("clear-all-key-colors-btn");
     const letterColor = document.getElementById("letter_color");
     const letterColorHex = document.getElementById("letter-color-hex");
     const letterColorsInput = document.getElementById("letter_colors");
     const spectrumLettersButton = document.getElementById("letter-spectrum-btn");
     const applyAllLetterColorsButton = document.getElementById("apply-all-letter-colors-btn");
+    const clearAllLetterColorsButton = document.getElementById("clear-all-letter-colors-btn");
     const selectedKeyEditor = document.getElementById("selected-key-editor");
     const colorMixPreset = document.getElementById("color-mix-preset");
 
@@ -1247,7 +1263,22 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    function renderKeyColorControls() {
+    function openColorPickerInput(inputEl) {
+        if (!inputEl) return;
+        inputEl.focus({ preventScroll: true });
+        if (typeof inputEl.showPicker === "function") {
+            try {
+                inputEl.showPicker();
+                return;
+            } catch (_) {
+                // Fall back to click if user gesture rules block showPicker()
+            }
+        }
+        inputEl.click();
+    }
+
+    function renderKeyColorControls(options) {
+        const shouldOpenPicker = Boolean(options && options.openPicker);
         const characters = getCurrentCharacters();
         keyColorSlots.innerHTML = "";
 
@@ -1285,7 +1316,7 @@ document.addEventListener("DOMContentLoaded", function () {
             slot.addEventListener("click", function () {
                 selectedKeyIndex = index;
                 selectedLetterIndex = index;
-                renderKeyColorControls();
+                renderKeyColorControls({ openPicker: true });
             });
 
             keyColorSlots.appendChild(slot);
@@ -1300,6 +1331,12 @@ document.addEventListener("DOMContentLoaded", function () {
         letterColorHex.textContent = letterHex.toUpperCase();
         updateKeyColorsFormValue();
         updateLetterColorsFormValue();
+
+        if (shouldOpenPicker) {
+            requestAnimationFrame(function () {
+                openColorPickerInput(keyColor);
+            });
+        }
     }
 
     function setSelectedKeyColor(color) {
@@ -1322,6 +1359,12 @@ document.addEventListener("DOMContentLoaded", function () {
         applyAllKeyColorsButton.addEventListener("click", function () {
             const color = perKeyColors[selectedKeyIndex] || DEFAULT_KEY_COLOR;
             perKeyColors = Array(6).fill(color);
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+
+        clearAllKeyColorsButton.addEventListener("click", function () {
+            perKeyColors = Array(6).fill(DEFAULT_KEY_COLOR);
             renderKeyColorControls();
             updateClickerPreview();
         });
@@ -1377,6 +1420,12 @@ document.addEventListener("DOMContentLoaded", function () {
         applyAllLetterColorsButton.addEventListener("click", function () {
             const color = perLetterColors[selectedKeyIndex] || DEFAULT_LETTER_COLOR;
             perLetterColors = Array(6).fill(color);
+            renderKeyColorControls();
+            updateClickerPreview();
+        });
+
+        clearAllLetterColorsButton.addEventListener("click", function () {
+            perLetterColors = Array(6).fill(DEFAULT_LETTER_COLOR);
             renderKeyColorControls();
             updateClickerPreview();
         });
